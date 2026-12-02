@@ -1,0 +1,2842 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduTask RC | IESTP Ramón Copaja — Gestión Semestral</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --guinda: #7B112C;
+            --guinda-dark: #54091D;
+            --guinda-soft: #FDF2F4;
+            --dorado: #D4AF37;
+            --dorado-soft: #FEF9E7;
+            --bg-app: #F4F6F9;
+            --surface: #FFFFFF;
+            --border: #E5E7EB;
+            --text-main: #111827;
+            --text-muted: #6B7280;
+            --success: #047857;
+            --success-bg: #ECFDF5;
+            --warning: #B45309;
+            --warning-bg: #FFFBEB;
+            --danger: #B91C1C;
+            --danger-bg: #FEF2F2;
+            --radius: 14px;
+            --shadow-sm: 0 1px 3px rgba(17, 24, 39, 0.06);
+            --shadow-md: 0 10px 25px -5px rgba(17, 24, 39, 0.08);
+            --shadow-lg: 0 24px 48px -12px rgba(17, 24, 39, 0.16);
+        }
+
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background: var(--bg-app);
+            color: var(--text-main);
+            line-height: 1.5;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .hidden { display: none !important; }
+
+        /* TOPBAR */
+        .topbar {
+            background: var(--surface);
+            border-bottom: 1px solid var(--border);
+            border-top: 3px solid var(--guinda);
+            padding: 0.85rem 1.75rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 40;
+        }
+
+        .brand { display: flex; align-items: center; gap: 0.85rem; }
+        .brand-badge {
+            width: 42px; height: 42px;
+            background: linear-gradient(135deg, var(--guinda), var(--guinda-dark));
+            color: var(--dorado);
+            font-weight: 800; font-size: 1rem;
+            border-radius: 12px;
+            display: grid; place-items: center;
+            border: 1.5px solid var(--dorado);
+            flex-shrink: 0;
+        }
+        .brand h1 { font-size: 1.08rem; font-weight: 800; color: var(--guinda); line-height: 1.2; }
+        .brand span { font-size: 0.77rem; color: var(--text-muted); display: block; }
+
+        .topbar-actions { display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap; }
+
+        .container { max-width: 1360px; width: 100%; margin: 0 auto; padding: 1.6rem 1.75rem 5rem; flex: 1; }
+
+        /* BOTONES */
+        .btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            padding: 0.6rem 1.1rem; border-radius: 10px;
+            font-weight: 600; font-size: 0.84rem;
+            border: 1px solid transparent; cursor: pointer;
+            text-decoration: none; transition: all 0.16s ease;
+            font-family: inherit;
+        }
+        .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+        .btn-primary { background: var(--guinda); color: #FFF; }
+        .btn-primary:hover:not(:disabled) { background: var(--guinda-dark); transform: translateY(-1px); }
+        .btn-gold { background: var(--dorado); color: #1E1500; font-weight: 700; }
+        .btn-gold:hover:not(:disabled) { filter: brightness(0.95); }
+        .btn-outline { background: var(--surface); border-color: var(--border); color: var(--text-main); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--guinda); color: var(--guinda); background: var(--guinda-soft); }
+        .btn-success { background: var(--success); color: #FFF; }
+        .btn-success:hover:not(:disabled) { filter: brightness(0.95); }
+        .btn-danger-outline { background: #FFF; border-color: #FECACA; color: var(--danger); }
+        .btn-danger-outline:hover:not(:disabled) { background: var(--danger-bg); }
+        .btn-sm { padding: 0.38rem 0.75rem; font-size: 0.76rem; border-radius: 8px; }
+
+        /* CARDS & GRIDS */
+        .card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-sm);
+            margin-bottom: 1.35rem;
+        }
+        .card-header {
+            display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem;
+            margin-bottom: 1rem; padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border);
+        }
+        .card-title { font-size: 1rem; font-weight: 700; color: var(--text-main); }
+        .card-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem; }
+
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 1.1rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(390px, 1fr)); gap: 1.35rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; margin-bottom: 1.35rem; }
+
+        /* NOTIFICACIONES */
+        .notif-box { border-radius: 12px; padding: 1rem 1.15rem; border: 1px solid; }
+        .notif-warning { background: var(--warning-bg); border-color: #FDE68A; }
+        .notif-success { background: var(--success-bg); border-color: #A7F3D0; }
+        .notif-danger  { background: var(--danger-bg);  border-color: #FECACA; }
+        .notif-count   { font-size: 1.75rem; font-weight: 800; line-height: 1.1; }
+        .notif-items   { margin-top: 0.65rem; padding-top: 0.55rem; border-top: 1px solid rgba(0,0,0,0.07); display: grid; gap: 0.4rem; max-height: 125px; overflow-y: auto; }
+        .notif-item    { background: rgba(255,255,255,0.88); padding: 0.4rem 0.6rem; border-radius: 8px; font-size: 0.77rem; display: flex; justify-content: space-between; align-items: center; gap: 0.5rem; }
+
+        /* BADGES */
+        .badge {
+            display: inline-flex; align-items: center; gap: 0.25rem;
+            padding: 0.2rem 0.62rem; border-radius: 999px;
+            font-size: 0.72rem; font-weight: 700;
+        }
+        .badge-guinda { background: var(--guinda-soft); color: var(--guinda); }
+        .badge-gold   { background: var(--dorado-soft); color: #92400E; border: 1px solid #FDE68A; }
+        .badge-green  { background: var(--success-bg); color: var(--success); }
+        .badge-amber  { background: var(--warning-bg); color: var(--warning); }
+        .badge-red    { background: var(--danger-bg); color: var(--danger); }
+
+        /* FORMULARIOS */
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.75rem; }
+        .form-group { margin-bottom: 0.85rem; }
+        label { display: block; font-size: 0.79rem; font-weight: 600; margin-bottom: 0.3rem; color: #374151; }
+        input[type="text"], input[type="password"], input[type="number"], input[type="url"], input[type="datetime-local"], input[type="file"], select, textarea {
+            width: 100%; padding: 0.58rem 0.8rem;
+            border: 1px solid var(--border); border-radius: 10px;
+            font-family: inherit; font-size: 0.86rem; background: #FFF; color: var(--text-main);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+        }
+        input:focus, select:focus, textarea:focus {
+            outline: none; border-color: var(--guinda);
+            box-shadow: 0 0 0 3px rgba(123, 17, 44, 0.12);
+        }
+
+        /* CHECKBOX LIST INTERACTIVA PARA CURSOS */
+        .course-picker {
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            background: #FAFAFB;
+            overflow: hidden;
+        }
+        .course-picker-top {
+            padding: 0.5rem;
+            background: #FFF;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+        }
+        .course-picker-top input { padding: 0.42rem 0.65rem; font-size: 0.8rem; }
+        .course-picker-list {
+            max-height: 185px;
+            overflow-y: auto;
+            padding: 0.45rem;
+            display: grid;
+            gap: 0.35rem;
+        }
+        .course-check-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            padding: 0.45rem 0.65rem;
+            background: #FFF;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: border-color 0.14s ease, background 0.14s ease;
+            margin: 0;
+        }
+        .course-check-item:hover { border-color: var(--guinda); background: var(--guinda-soft); }
+        .course-check-left { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
+        .course-check-left input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--guinda); cursor: pointer; flex-shrink: 0; }
+        .course-check-title { font-weight: 600; color: var(--text-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+        /* TABLAS */
+        .table-wrap { overflow-x: auto; }
+        table { width: 100%; border-collapse: collapse; font-size: 0.84rem; }
+        th {
+            text-align: left; padding: 0.7rem 0.85rem;
+            background: #F9FAFB; color: var(--text-muted);
+            font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.04em;
+            border-bottom: 1px solid var(--border);
+            white-space: nowrap;
+        }
+        td { padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+        tr:hover td { background: #FAFAFB; }
+
+        /* ================================================================= */
+        /* LOGIN MINIMALISTA, LIMPIO Y MODERNO (SIN ACCESOS RÁPIDOS)         */
+        /* ================================================================= */
+        .login-stage {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem 1.25rem;
+            background:
+                radial-gradient(circle at 12% 18%, rgba(123, 17, 44, 0.08), transparent 42%),
+                radial-gradient(circle at 88% 82%, rgba(212, 175, 55, 0.12), transparent 45%),
+                #F4F6F9;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 410px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-top: 4px solid var(--guinda);
+            border-radius: 22px;
+            padding: 2.5rem 2.25rem;
+            box-shadow: var(--shadow-lg);
+        }
+        .login-emblem {
+            width: 56px; height: 56px;
+            margin: 0 auto 1rem;
+            border-radius: 16px;
+            background: linear-gradient(140deg, var(--guinda), var(--guinda-dark));
+            color: var(--dorado);
+            border: 2px solid var(--dorado);
+            display: grid; place-items: center;
+            font-weight: 800; font-size: 1.25rem;
+            box-shadow: 0 8px 18px -6px rgba(123, 17, 44, 0.45);
+        }
+        .login-header { text-align: center; margin-bottom: 1.75rem; }
+        .login-header h1 { font-size: 1.45rem; font-weight: 800; color: var(--guinda); letter-spacing: -0.02em; }
+        .login-header p { font-size: 0.82rem; color: var(--text-muted); margin-top: 0.25rem; }
+        .pass-wrap { position: relative; }
+        .pass-toggle {
+            position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+            background: none; border: none; color: var(--text-muted);
+            font-size: 0.75rem; font-weight: 700; cursor: pointer;
+            padding: 0.25rem 0.45rem;
+            border-radius: 6px;
+        }
+        .pass-toggle:hover { color: var(--guinda); background: var(--guinda-soft); }
+        .login-foot {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* CARPETAS */
+        .folder-card {
+            background: var(--surface); border: 1px solid var(--border);
+            border-top: 4px solid var(--dorado);
+            border-radius: 14px; padding: 1.1rem;
+            transition: all 0.16s ease;
+            cursor: pointer; text-align: left; width: 100%;
+            font-family: inherit;
+        }
+        .folder-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--guinda); }
+        .folder-active { border-top-color: var(--guinda); border-color: var(--guinda); background: var(--guinda-soft); }
+
+        /* NAVEGADOR POR SEMANAS (DOCENTE) */
+        .week-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.4rem;
+            margin-bottom: 1rem;
+        }
+        .week-pill {
+            padding: 0.38rem 0.72rem;
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            background: #FFF;
+            color: var(--text-main);
+            font-size: 0.77rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.14s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+        .week-pill:hover { border-color: var(--guinda); color: var(--guinda); }
+        .week-pill.active { background: var(--guinda); border-color: var(--guinda); color: #FFF; }
+        .week-pill .dot {
+            width: 7px; height: 7px; border-radius: 50%;
+            background: var(--dorado);
+        }
+
+        /* ================================================================= */
+        /* WIDGET FLOTANTE DE CHAT INTERACTIVO Y OCULTABLE                   */
+        /* ================================================================= */
+        .chat-fab {
+            position: fixed;
+            bottom: 1.35rem;
+            right: 1.35rem;
+            z-index: 55;
+            background: linear-gradient(135deg, var(--guinda), var(--guinda-dark));
+            color: #FFF;
+            border: 1.5px solid var(--dorado);
+            border-radius: 999px;
+            padding: 0.72rem 1.2rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.55rem;
+            cursor: pointer;
+            box-shadow: var(--shadow-lg);
+            transition: transform 0.16s ease, box-shadow 0.16s ease;
+        }
+        .chat-fab:hover { transform: translateY(-2px); }
+        .chat-fab-badge {
+            background: var(--dorado);
+            color: #1E1500;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.12rem 0.5rem;
+            border-radius: 999px;
+        }
+
+        .chat-drawer {
+            position: fixed;
+            bottom: 5rem;
+            right: 1.35rem;
+            width: 375px;
+            max-width: calc(100vw - 2rem);
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            box-shadow: var(--shadow-lg);
+            z-index: 56;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            animation: slideUpChat 0.18s ease-out;
+        }
+        @keyframes slideUpChat {
+            from { opacity: 0; transform: translateY(12px) scale(0.98); }
+            to   { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .chat-drawer-head {
+            background: linear-gradient(135deg, var(--guinda), var(--guinda-dark));
+            color: #FFF;
+            padding: 0.9rem 1.1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .chat-status-dot {
+            width: 8px; height: 8px; border-radius: 50%;
+            background: #34D399; display: inline-block; margin-right: 0.35rem;
+        }
+        .chat-drawer-sub {
+            padding: 0.6rem 0.9rem;
+            background: #FAFAFB;
+            border-bottom: 1px solid var(--border);
+        }
+        .chat-messages {
+            height: 270px;
+            overflow-y: auto;
+            padding: 0.9rem;
+            background: #F8FAFC;
+            display: flex;
+            flex-direction: column;
+            gap: 0.6rem;
+        }
+        .msg-wrap { display: flex; flex-direction: column; }
+        .msg-wrap.own { align-items: flex-end; }
+        .msg-wrap.other { align-items: flex-start; }
+        .msg-meta { font-size: 0.67rem; color: var(--text-muted); margin-bottom: 0.15rem; padding: 0 0.25rem; }
+        .msg { padding: 0.55rem 0.85rem; border-radius: 13px; max-width: 84%; font-size: 0.83rem; word-break: break-word; }
+        .msg-own { background: var(--guinda); color: #FFF; border-bottom-right-radius: 3px; }
+        .msg-other { background: #FFF; border: 1px solid var(--border); color: var(--text-main); border-bottom-left-radius: 3px; }
+        .chat-quick-replies {
+            padding: 0.45rem 0.75rem;
+            background: #FFF;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.35rem;
+            overflow-x: auto;
+        }
+        .chat-chip {
+            background: var(--guinda-soft);
+            color: var(--guinda);
+            border: 1px solid rgba(123, 17, 44, 0.2);
+            border-radius: 999px;
+            padding: 0.22rem 0.6rem;
+            font-size: 0.71rem;
+            font-weight: 600;
+            white-space: nowrap;
+            cursor: pointer;
+        }
+        .chat-chip:hover { background: var(--guinda); color: #FFF; }
+        .chat-drawer-form {
+            padding: 0.65rem 0.75rem;
+            background: #FFF;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 0.45rem;
+        }
+
+        /* MODAL */
+        .modal-backdrop {
+            position: fixed; inset: 0;
+            background: rgba(17, 24, 39, 0.55);
+            display: flex; align-items: center; justify-content: center;
+            padding: 1rem; z-index: 65;
+            overflow-y: auto;
+        }
+        .modal-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            width: 100%; max-width: 580px;
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+            margin: auto;
+        }
+        .modal-header {
+            padding: 1.05rem 1.35rem;
+            border-bottom: 1px solid var(--border);
+            display: flex; justify-content: space-between; align-items: center;
+            background: #FAFAFB;
+        }
+        .modal-body { padding: 1.35rem; max-height: 75vh; overflow-y: auto; }
+        .modal-footer {
+            padding: 0.9rem 1.35rem;
+            border-top: 1px solid var(--border);
+            display: flex; justify-content: flex-end; gap: 0.55rem;
+            background: #FAFAFB;
+        }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed; top: 4.5rem; right: 1.25rem;
+            display: grid; gap: 0.5rem; z-index: 90; max-width: 340px;
+        }
+        .toast {
+            background: #111827; color: #FFF;
+            padding: 0.78rem 1rem; border-radius: 12px;
+            font-size: 0.81rem; font-weight: 600;
+            border-left: 4px solid var(--dorado);
+            box-shadow: var(--shadow-lg);
+        }
+        .toast.error { border-left-color: #EF4444; }
+
+        .footer {
+            text-align: center; padding: 1.25rem;
+            font-size: 0.78rem; color: var(--text-muted);
+            border-top: 1px solid var(--border); background: var(--surface);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 1.1rem 1rem 5.5rem; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .login-card { padding: 2rem 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="toast-container" class="toast-container"></div>
+
+<!-- ===================================================================== -->
+<!-- 1. LOGIN MÁS LIMPIO Y MODERNO (SIN BOTONES DE ACCESO RÁPIDO)          -->
+<!-- ===================================================================== -->
+<section id="login-view" class="login-stage">
+    <div class="login-card">
+        <div class="login-header">
+            <div class="login-emblem">RC</div>
+            <h1>EduTask RC</h1>
+            <p>IESTP Ramón Copaja • Gestión Académica Semestral</p>
+        </div>
+
+        <div id="login-error" class="notif-box notif-danger hidden" style="margin-bottom:1.1rem; font-size:0.81rem; font-weight:600; color:var(--danger); text-align:center;">
+            Código de acceso o contraseña incorrectos.
+        </div>
+
+        <form onsubmit="handleLogin(event)">
+            <div class="form-group">
+                <label for="login-code">Código Institucional</label>
+                <input type="text" id="login-code" autocomplete="username" placeholder="Ingresa tu código asignado"
+                    oninput="this.value = this.value.toUpperCase()" required>
+            </div>
+            <div class="form-group">
+                <label for="login-pass">Contraseña</label>
+                <div class="pass-wrap">
+                    <input type="password" id="login-pass" autocomplete="current-password" placeholder="Ingresa tu contraseña" required>
+                    <button type="button" class="pass-toggle" id="toggle-pass-btn" onclick="togglePassVisibility()">Mostrar</button>
+                </div>
+            </div>
+            <button type="submit" class="btn btn-primary" style="width:100%; padding:0.78rem; margin-top:0.5rem; font-size:0.9rem;">
+                Ingresar al Sistema
+            </button>
+        </form>
+
+        <div class="login-foot">
+            Acceso exclusivo para estudiantes, docentes y dirección académica del <strong>IESTP Ramón Copaja</strong>.
+        </div>
+    </div>
+</section>
+
+<!-- ===================================================================== -->
+<!-- 2. ENTORNO AUTENTICADO                                                -->
+<!-- ===================================================================== -->
+<div id="app-shell" class="hidden" style="min-height:100vh; display:flex; flex-direction:column;">
+    <header class="topbar">
+        <div class="brand">
+            <div class="brand-badge">RC</div>
+            <div>
+                <h1 id="topbar-title">EduTask RC</h1>
+                <span id="topbar-sub">IESTP Ramón Copaja — Gestión Semestral</span>
+            </div>
+        </div>
+        <div class="topbar-actions">
+            <span id="topbar-role-badge" class="badge badge-guinda">ROL</span>
+            <button type="button" class="btn btn-outline btn-sm" onclick="resetFactoryData()">Restaurar datos base</button>
+            <button type="button" class="btn btn-primary btn-sm" onclick="logout()">Cerrar sesión</button>
+        </div>
+    </header>
+
+    <!-- ================================================================= -->
+    <!-- VISTA ADMINISTRADOR                                               -->
+    <!-- ================================================================= -->
+    <main id="admin-view" class="container hidden">
+        <div class="card" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.8rem;">
+            <div>
+                <h2 class="card-title" style="font-size:1.15rem;">Panel de Control Institucional</h2>
+                <p class="card-sub">Registro y edición integral de docentes, estudiantes, cursos, semestres (I–VI) y contraseñas.</p>
+            </div>
+            <button type="button" class="btn btn-gold" onclick="exportCSV()">Exportar Consolidado CSV</button>
+        </div>
+
+        <div class="grid-4">
+            <div class="card" style="margin-bottom:0;">
+                <span style="font-size:0.77rem; color:var(--text-muted); font-weight:600;">Docentes Registrados</span>
+                <div id="stat-docentes" style="font-size:1.7rem; font-weight:800; color:var(--guinda); margin-top:0.2rem;">0</div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+                <span style="font-size:0.77rem; color:var(--text-muted); font-weight:600;">Estudiantes Matriculados</span>
+                <div id="stat-estudiantes" style="font-size:1.7rem; font-weight:800; color:var(--text-main); margin-top:0.2rem;">0</div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+                <span style="font-size:0.77rem; color:var(--text-muted); font-weight:600;">Cursos (Sem. I – VI)</span>
+                <div id="stat-cursos" style="font-size:1.7rem; font-weight:800; color:var(--warning); margin-top:0.2rem;">0</div>
+            </div>
+            <div class="card" style="margin-bottom:0;">
+                <span style="font-size:0.77rem; color:var(--text-muted); font-weight:600;">Entregas Subidas</span>
+                <div id="stat-entregas" style="font-size:1.7rem; font-weight:800; color:var(--success); margin-top:0.2rem;">0</div>
+            </div>
+        </div>
+
+        <div class="grid-2">
+            <!-- CREAR NUEVO DOCENTE -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Crear Nuevo Docente</h3>
+                        <p class="card-sub">Selecciona múltiples cursos designados y define su contraseña inicial.</p>
+                    </div>
+                    <span id="new-doc-selected-count" class="badge badge-guinda">0 cursos</span>
+                </div>
+                <form onsubmit="handleCreateTeacher(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Código Docente</label>
+                            <input type="text" id="new-doc-code" placeholder="Ej. DOC-10" oninput="this.value=this.value.toUpperCase()" required>
+                        </div>
+                        <div class="form-group">
+                            <label>DNI (8 dígitos)</label>
+                            <input type="text" id="new-doc-dni" maxlength="8" placeholder="10000099" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Nombres y Apellidos</label>
+                        <input type="text" id="new-doc-name" placeholder="Nombre completo del docente" required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Especialidad</label>
+                            <select id="new-doc-esp">
+                                <option value="APSTI">APSTI</option>
+                                <option value="Contabilidad">Contabilidad</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Teléfono</label>
+                            <input type="text" id="new-doc-tel" placeholder="900000099">
+                        </div>
+                        <div class="form-group">
+                            <label>Contraseña inicial</label>
+                            <input type="text" id="new-doc-pass" value="DocRC2026" required>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Cursos designados (selección múltiple)</label>
+                        <div class="course-picker">
+                            <div class="course-picker-top">
+                                <input type="text" id="new-doc-course-search" placeholder="Buscar curso por código, nombre o semestre..." oninput="renderNewTeacherCourseCheckboxes()">
+                                <select id="new-doc-course-filter" onchange="renderNewTeacherCourseCheckboxes()" style="width:auto;">
+                                    <option value="TODOS">Todos</option>
+                                    <option value="APSTI">APSTI</option>
+                                    <option value="Contabilidad">Contab.</option>
+                                </select>
+                            </div>
+                            <div id="new-doc-course-list" class="course-picker-list"></div>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Registrar Docente y Asignar Cursos</button>
+                </form>
+            </div>
+
+            <!-- CREAR NUEVO ESTUDIANTE + CAMBIO RÁPIDO DE CLAVE -->
+            <div>
+                <div class="card">
+                    <div class="card-header">
+                        <div>
+                            <h3 class="card-title">Crear Nuevo Estudiante</h3>
+                            <p class="card-sub">Matricula los cursos de su semestre y permite añadir cursos extra.</p>
+                        </div>
+                        <span id="new-stu-extra-count" class="badge badge-gold">0 adicionales</span>
+                    </div>
+                    <form onsubmit="handleCreateStudent(event)">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Código Estudiante</label>
+                                <input type="text" id="new-stu-code" placeholder="Ej. EST-AP-19" oninput="this.value=this.value.toUpperCase()" required>
+                            </div>
+                            <div class="form-group">
+                                <label>DNI (8 dígitos)</label>
+                                <input type="text" id="new-stu-dni" maxlength="8" placeholder="71000099" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Nombres y Apellidos</label>
+                            <input type="text" id="new-stu-name" placeholder="Nombre completo del estudiante" required>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Especialidad</label>
+                                <select id="new-stu-esp">
+                                    <option value="APSTI">APSTI</option>
+                                    <option value="Contabilidad">Contabilidad</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Semestre</label>
+                                <select id="new-stu-sem">
+                                    <option value="I">I</option><option value="II">II</option><option value="III">III</option>
+                                    <option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label>Teléfono</label>
+                                <input type="text" id="new-stu-tel" placeholder="920000099">
+                            </div>
+                            <div class="form-group">
+                                <label>Contraseña</label>
+                                <input type="text" id="new-stu-pass" value="EstRC2026" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Cursos adicionales opcionales (además de su semestre)</label>
+                            <div class="course-picker">
+                                <div class="course-picker-top">
+                                    <input type="text" id="new-stu-course-search" placeholder="Filtrar cursos adicionales..." oninput="renderNewStudentCourseCheckboxes()">
+                                </div>
+                                <div id="new-stu-course-list" class="course-picker-list" style="max-height:110px;"></div>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width:100%;">Registrar y Matricular Estudiante</button>
+                    </form>
+                </div>
+
+                <!-- CAMBIO DIRECTO DE CONTRASEÑA -->
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="card-title">Cambio Rápido de Contraseña</h3>
+                        <span class="badge badge-guinda">Acceso</span>
+                    </div>
+                    <form onsubmit="handleAdminPasswordChange(event)">
+                        <div class="form-group">
+                            <label>Seleccionar Usuario</label>
+                            <select id="admin-pass-user"></select>
+                        </div>
+                        <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+                            <input type="text" id="admin-pass-new" placeholder="Nueva contraseña (mín. 4 caracteres)" minlength="4" required style="flex:1; min-width:200px;">
+                            <button type="submit" class="btn btn-gold">Guardar Clave</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- TABLA DE DOCENTES (MODIFICAR DATOS, CURSOS Y CONTRASEÑA) -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">Directorio de Docentes</h3>
+                    <p class="card-sub">Haz clic en <strong>Modificar</strong> para editar datos, cursos designados o contraseña de cualquier docente.</p>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <input type="text" id="admin-doc-search" placeholder="Buscar docente o curso..." oninput="renderAdminTeachersTable()" style="width:220px;">
+                    <select id="admin-doc-filter" onchange="renderAdminTeachersTable()" style="width:auto;">
+                        <option value="TODOS">Todas las especialidades</option>
+                        <option value="APSTI">APSTI</option>
+                        <option value="Contabilidad">Contabilidad</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrap" style="max-height:420px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Docente</th>
+                            <th>Especialidad</th>
+                            <th>Cursos Designados</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-teachers-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- TABLA DE ESTUDIANTES (MODIFICAR DATOS, SEMESTRE, CURSOS Y CONTRASEÑA) -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">Directorio de Estudiantes</h3>
+                    <p class="card-sub">Haz clic en <strong>Modificar</strong> para editar datos, semestre (I–VI), cursos o contraseña del estudiante.</p>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+                    <input type="text" id="admin-stu-search" placeholder="Buscar código o estudiante..." oninput="renderAdminStudentsTable()" style="width:210px;">
+                    <select id="admin-stu-filter-esp" onchange="renderAdminStudentsTable()" style="width:auto;">
+                        <option value="TODOS">Todas</option>
+                        <option value="APSTI">APSTI</option>
+                        <option value="Contabilidad">Contabilidad</option>
+                    </select>
+                    <select id="admin-stu-filter-sem" onchange="renderAdminStudentsTable()" style="width:auto;">
+                        <option value="TODOS">Sem. I - VI</option>
+                        <option value="I">Sem. I</option><option value="II">Sem. II</option><option value="III">Sem. III</option>
+                        <option value="IV">Sem. IV</option><option value="V">Sem. V</option><option value="VI">Sem. VI</option>
+                    </select>
+                </div>
+            </div>
+            <div class="table-wrap" style="max-height:400px;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Código</th>
+                            <th>Estudiante</th>
+                            <th>Especialidad</th>
+                            <th>Semestre</th>
+                            <th>Cursos</th>
+                            <th>Estado</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="admin-students-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- VISTA DOCENTE (CON VISTA SEMANAL DE TRABAJOS Y CHAT FLOTANTE)     -->
+    <!-- ================================================================= -->
+    <main id="docente-view" class="container hidden">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:1rem;">
+                <div style="flex:1; min-width:260px;">
+                    <label for="doc-course-selector">Seleccionar Curso Asignado</label>
+                    <select id="doc-course-selector" onchange="onTeacherCourseChange()"></select>
+                    <p id="doc-course-meta" class="card-sub" style="margin-top:0.35rem;"></p>
+                </div>
+                <div style="display:flex; gap:0.75rem; flex-wrap:wrap;">
+                    <div class="notif-box notif-warning" style="padding:0.65rem 1rem; text-align:center;">
+                        <span style="font-size:0.72rem; font-weight:700;">Matriculados</span>
+                        <div id="doc-stat-students" style="font-size:1.35rem; font-weight:800;">0</div>
+                    </div>
+                    <div class="notif-box notif-success" style="padding:0.65rem 1rem; text-align:center;">
+                        <span style="font-size:0.72rem; font-weight:700;">Tareas Creadas</span>
+                        <div id="doc-stat-tasks" style="font-size:1.35rem; font-weight:800;">0</div>
+                    </div>
+                    <div class="notif-box" style="padding:0.65rem 1rem; text-align:center; background:var(--guinda-soft); border-color:rgba(123,17,44,0.2);">
+                        <span style="font-size:0.72rem; font-weight:700; color:var(--guinda);">Entregas</span>
+                        <div id="doc-stat-subs" style="font-size:1.35rem; font-weight:800; color:var(--guinda);">0</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NUEVA SECCIÓN: TRABAJOS PUBLICADOS POR SEMANA (SEMANA 1 A 16) -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">Trabajos y Actividades por Semana (Semana 1 – 16)</h3>
+                    <p class="card-sub">Filtra por semana para revisar los trabajos que subiste, editar su fecha límite, eliminarlos o ver el avance de entregas.</p>
+                </div>
+                <span id="doc-week-summary-badge" class="badge badge-guinda">Todas las semanas</span>
+            </div>
+
+            <div id="doc-week-pills" class="week-pills"></div>
+            <div id="doc-weekly-tasks-container"></div>
+        </div>
+
+        <div class="grid-2">
+            <!-- PUBLICAR NUEVA TAREA EN SEMANA -->
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Publicar Nueva Tarea</h3></div>
+                <form onsubmit="handleTeacherAddTask(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Semana (1 - 16)</label>
+                            <input type="number" id="doc-task-week" min="1" max="16" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Formatos permitidos</label>
+                            <select id="doc-task-formats">
+                                <option value="PDF,DOCX,XLSX,IMG">Todos (PDF, DOCX, XLSX, IMG)</option>
+                                <option value="PDF">Solo PDF</option>
+                                <option value="PDF,XLSX">Excel y PDF</option>
+                                <option value="PDF,DOCX">Word y PDF</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Título de la tarea</label>
+                        <input type="text" id="doc-task-title" placeholder="Ej. Laboratorio calificado de la semana" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Indicaciones (límite 5 MB por archivo)</label>
+                        <textarea id="doc-task-desc" rows="2" placeholder="Describe los criterios de entrega..." required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label>Fecha y hora límite</label>
+                        <input type="datetime-local" id="doc-task-deadline" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width:100%;">Publicar Tarea</button>
+                </form>
+            </div>
+
+            <!-- PROGRAMAR / INICIAR CLASE VIRTUAL -->
+            <div class="card">
+                <div class="card-header"><h3 class="card-title">Programar / Iniciar Clase Virtual</h3></div>
+                <form onsubmit="handleTeacherAddClass(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Tipo de sesión</label>
+                            <select id="doc-class-type">
+                                <option value="clase_regular">Clase Regular</option>
+                                <option value="recuperacion">Clase de Recuperación</option>
+                                <option value="reforzamiento">Reforzamiento</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>Estado al publicar</label>
+                            <select id="doc-class-state">
+                                <option value="en_curso">Iniciar ahora (Activa Asistencia)</option>
+                                <option value="programada">Programar para después</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Título de la sesión</label>
+                        <input type="text" id="doc-class-title" placeholder="Ej. Sesión práctica en vivo" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Enlace de reunión (Meet / Zoom / Teams)</label>
+                        <input type="url" id="doc-class-url" placeholder="https://meet.google.com/..." required>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>Semana (1 - 16)</label>
+                            <input type="number" id="doc-class-week" min="1" max="16" value="1" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Fecha y hora</label>
+                            <input type="datetime-local" id="doc-class-date" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-gold" style="width:100%;">Guardar Clase</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SESIONES Y ASISTENCIA AUTOMÁTICA -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h3 class="card-title">Sesiones Virtuales y Asistencia Automática</h3>
+                    <p class="card-sub">Al iniciar una clase se habilita automáticamente la asistencia para los estudiantes matriculados.</p>
+                </div>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Sesión</th><th>Semana</th><th>Enlace</th><th>Asistencia</th><th>Acción</th></tr>
+                    </thead>
+                    <tbody id="doc-classes-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- ENTREGAS RECIBIDAS Y CALIFICACIÓN -->
+        <div class="card">
+            <div class="card-header">
+                <h3 class="card-title">Entregas Recibidas de Estudiantes (Calificación 0 – 20)</h3>
+                <span id="doc-subs-filter-label" class="badge badge-gold">Mostrando según filtro semanal</span>
+            </div>
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr><th>Sem.</th><th>Estudiante</th><th>Actividad</th><th>Archivo</th><th>Calificar (0 - 20) y Observación</th></tr>
+                    </thead>
+                    <tbody id="doc-subs-tbody"></tbody>
+                </table>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- VISTA ESTUDIANTE                                                  -->
+    <!-- ================================================================= -->
+    <main id="estudiante-view" class="container hidden">
+        <!-- NOTIFICACIONES INICIALES -->
+        <div class="grid-3" style="margin-bottom:1.35rem;">
+            <div class="notif-box notif-warning">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>Por vencer (&le; 48h)</strong>
+                    <span class="badge badge-amber">Urgente</span>
+                </div>
+                <div id="stu-count-porvencer" class="notif-count" style="color:var(--warning); margin:0.35rem 0;">0</div>
+                <div id="stu-list-porvencer" class="notif-items"></div>
+            </div>
+
+            <div class="notif-box notif-success">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>Vigentes</strong>
+                    <span class="badge badge-green">En plazo</span>
+                </div>
+                <div id="stu-count-vigentes" class="notif-count" style="color:var(--success); margin:0.35rem 0;">0</div>
+                <div id="stu-list-vigentes" class="notif-items"></div>
+            </div>
+
+            <div class="notif-box notif-danger">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <strong>Vencidos</strong>
+                    <span class="badge badge-red">Plazo cerrado</span>
+                </div>
+                <div id="stu-count-vencidos" class="notif-count" style="color:var(--danger); margin:0.35rem 0;">0</div>
+                <div id="stu-list-vencidos" class="notif-items"></div>
+            </div>
+        </div>
+
+        <!-- CARPETAS DE CURSOS POR SEMESTRE -->
+        <div class="card">
+            <div class="card-header">
+                <div>
+                    <h2 id="stu-folders-title" class="card-title">Carpetas de Cursos</h2>
+                    <p id="stu-folders-sub" class="card-sub">Asignación automática según especialidad y semestre matriculado.</p>
+                </div>
+                <span id="stu-folders-badge" class="badge badge-guinda">0 cursos</span>
+            </div>
+            <div id="stu-folders-grid" class="grid-3"></div>
+        </div>
+
+        <!-- ESPACIO DEL CURSO SELECCIONADO -->
+        <div id="stu-workspace">
+            <!-- CLASES VIRTUALES Y ASISTENCIA -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 class="card-title">Clases Virtuales y Recuperación</h3>
+                        <p class="card-sub">Ingresa al enlace y registra tu asistencia cuando la sesión esté activa.</p>
+                    </div>
+                    <span class="badge badge-gold">Asistencia en tiempo real</span>
+                </div>
+                <div id="stu-classes-container" class="grid-2"></div>
+            </div>
+
+            <!-- TRABAJOS DEL CURSO -->
+            <div class="card">
+                <div class="card-header">
+                    <div>
+                        <h3 id="stu-tasks-title" class="card-title">Carpeta de Trabajos del Curso</h3>
+                        <p id="stu-tasks-sub" class="card-sub"></p>
+                    </div>
+                    <span class="badge badge-gold">Límite estricto: 5.00 MB</span>
+                </div>
+                <div id="stu-tasks-container"></div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ================================================================= -->
+    <!-- WIDGET FLOTANTE DE CHAT INTERACTIVO Y OCULTABLE (DOCENTE/ALUMNO)  -->
+    <!-- ================================================================= -->
+    <button type="button" id="chat-fab-btn" class="chat-fab hidden" onclick="toggleChatWidget()">
+        <span>Chat Académico</span>
+        <span id="chat-fab-count" class="chat-fab-badge">0</span>
+    </button>
+
+    <aside id="chat-drawer" class="chat-drawer hidden" aria-label="Chat privado 1 a 1">
+        <div class="chat-drawer-head">
+            <div style="min-width:0;">
+                <div style="font-size:0.86rem; font-weight:700; display:flex; align-items:center;">
+                    <span class="chat-status-dot"></span>
+                    <span id="chat-drawer-title">Chat Privado 1 a 1</span>
+                </div>
+                <div id="chat-drawer-subtitle" style="font-size:0.72rem; color:rgba(255,255,255,0.8); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">
+                    Curso activo
+                </div>
+            </div>
+            <button type="button" class="btn btn-sm" style="background:rgba(255,255,255,0.16); color:#FFF; border:none;" onclick="toggleChatWidget(false)">
+                Ocultar
+            </button>
+        </div>
+
+        <div id="chat-drawer-recipient-bar" class="chat-drawer-sub hidden">
+            <label for="chat-drawer-recipient" style="font-size:0.71rem; margin-bottom:0.2rem;">Conversar con estudiante:</label>
+            <select id="chat-drawer-recipient" onchange="renderFloatingChatMessages()" style="padding:0.42rem 0.65rem; font-size:0.8rem;"></select>
+        </div>
+
+        <div id="chat-drawer-messages" class="chat-messages"></div>
+
+        <div id="chat-quick-replies" class="chat-quick-replies"></div>
+
+        <form onsubmit="sendFloatingChatMessage(event)" class="chat-drawer-form">
+            <input type="text" id="chat-drawer-input" placeholder="Escribe un mensaje..." required style="padding:0.5rem 0.75rem; font-size:0.82rem;">
+            <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+        </form>
+    </aside>
+
+    <footer class="footer">
+        IESTP Ramón Copaja • EduTask RC — Gestión Académica Semestral
+    </footer>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL: MODIFICAR DOCENTE (DATOS, CURSOS DESIGNADOS Y CONTRASEÑA)      -->
+<!-- ===================================================================== -->
+<div id="modal-edit-teacher" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <span class="badge badge-guinda" style="margin-bottom:0.25rem;">Edición de Docente</span>
+                <h3 id="modal-et-title" class="card-title">Modificar Docente</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeEditTeacherModal()">Cerrar</button>
+        </div>
+        <form onsubmit="saveEditTeacher(event)">
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Código (solo lectura)</label>
+                        <input type="text" id="edit-doc-code" readonly style="background:#F3F4F6; font-weight:700;">
+                    </div>
+                    <div class="form-group">
+                        <label>DNI</label>
+                        <input type="text" id="edit-doc-dni" maxlength="8" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nombres y Apellidos</label>
+                    <input type="text" id="edit-doc-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Especialidad</label>
+                        <select id="edit-doc-esp">
+                            <option value="APSTI">APSTI</option>
+                            <option value="Contabilidad">Contabilidad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="edit-doc-tel">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="text" id="edit-doc-pass" minlength="4" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                        <label style="margin:0;">Cursos Designados</label>
+                        <span id="modal-et-counter" class="badge badge-gold">0 cursos</span>
+                    </div>
+                    <div class="course-picker">
+                        <div class="course-picker-top">
+                            <input type="text" id="modal-et-search" placeholder="Buscar curso por código, nombre o semestre..." oninput="renderEditTeacherCourseList()">
+                            <select id="modal-et-filter" onchange="renderEditTeacherCourseList()" style="width:auto;">
+                                <option value="TODOS">Todos</option>
+                                <option value="APSTI">APSTI</option>
+                                <option value="Contabilidad">Contab.</option>
+                            </select>
+                        </div>
+                        <div id="modal-et-list" class="course-picker-list" style="max-height:210px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeEditTeacherModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Cambios del Docente</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL: MODIFICAR ESTUDIANTE (DATOS, SEMESTRE, CURSOS Y CONTRASEÑA)    -->
+<!-- ===================================================================== -->
+<div id="modal-edit-student" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <span class="badge badge-gold" style="margin-bottom:0.25rem;">Edición de Estudiante</span>
+                <h3 id="modal-es-title" class="card-title">Modificar Estudiante</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeEditStudentModal()">Cerrar</button>
+        </div>
+        <form onsubmit="saveEditStudent(event)">
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Código (solo lectura)</label>
+                        <input type="text" id="edit-stu-code" readonly style="background:#F3F4F6; font-weight:700;">
+                    </div>
+                    <div class="form-group">
+                        <label>DNI</label>
+                        <input type="text" id="edit-stu-dni" maxlength="8" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Nombres y Apellidos</label>
+                    <input type="text" id="edit-stu-name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Especialidad</label>
+                        <select id="edit-stu-esp" onchange="syncEditStudentBaseCourses()">
+                            <option value="APSTI">APSTI</option>
+                            <option value="Contabilidad">Contabilidad</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Semestre</label>
+                        <select id="edit-stu-sem" onchange="syncEditStudentBaseCourses()">
+                            <option value="I">I</option><option value="II">II</option><option value="III">III</option>
+                            <option value="IV">IV</option><option value="V">V</option><option value="VI">VI</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Teléfono</label>
+                        <input type="text" id="edit-stu-tel">
+                    </div>
+                    <div class="form-group">
+                        <label>Contraseña</label>
+                        <input type="text" id="edit-stu-pass" minlength="4" required>
+                    </div>
+                </div>
+
+                <div class="form-group" style="margin-bottom:0;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.35rem;">
+                        <label style="margin:0;">Cursos Matriculados (base del semestre + adicionales)</label>
+                        <span id="modal-es-counter" class="badge badge-guinda">0 cursos</span>
+                    </div>
+                    <div class="course-picker">
+                        <div class="course-picker-top">
+                            <input type="text" id="modal-es-search" placeholder="Filtrar cursos..." oninput="renderEditStudentCourseList()">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="syncEditStudentBaseCourses(true)">Sincronizar Semestre</button>
+                        </div>
+                        <div id="modal-es-list" class="course-picker-list" style="max-height:200px;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeEditStudentModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Cambios del Estudiante</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL: EDITAR FECHA LÍMITE DE TAREA (DOCENTE)                         -->
+<!-- ===================================================================== -->
+<div id="modal-edit-task" class="modal-backdrop hidden">
+    <div class="modal-card" style="max-width:440px;">
+        <div class="modal-header">
+            <h3 class="card-title">Editar Tarea Publicada</h3>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeEditTaskModal()">Cerrar</button>
+        </div>
+        <form onsubmit="saveEditTask(event)">
+            <div class="modal-body">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Semana (1 - 16)</label>
+                        <input type="number" id="edit-task-week" min="1" max="16" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Formatos permitidos</label>
+                        <select id="edit-task-formats">
+                            <option value="PDF,DOCX,XLSX,IMG">Todos (PDF, DOCX, XLSX, IMG)</option>
+                            <option value="PDF">Solo PDF</option>
+                            <option value="PDF,XLSX">Excel y PDF</option>
+                            <option value="PDF,DOCX">Word y PDF</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Título</label>
+                    <input type="text" id="edit-task-title" required>
+                </div>
+                <div class="form-group">
+                    <label>Indicaciones</label>
+                    <textarea id="edit-task-desc" rows="2" required></textarea>
+                </div>
+                <div class="form-group" style="margin-bottom:0;">
+                    <label>Fecha y hora límite</label>
+                    <input type="datetime-local" id="edit-task-deadline" required>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeEditTaskModal()">Cancelar</button>
+                <button type="submit" class="btn btn-primary">Guardar Cambios</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ===================================================================== -->
+<!-- MODAL: SUBIDA DE ENTREGA CON VALIDACIÓN DE 5 MB (ESTUDIANTE)          -->
+<!-- ===================================================================== -->
+<div id="modal-upload" class="modal-backdrop hidden">
+    <div class="modal-card">
+        <div class="modal-header">
+            <div>
+                <span class="badge badge-guinda" style="margin-bottom:0.25rem;">Entrega de Trabajo</span>
+                <h3 id="up-title" class="card-title">Subir Archivo</h3>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm" onclick="closeUploadModal()">Cerrar</button>
+        </div>
+        <form onsubmit="submitUpload(event)">
+            <div class="modal-body">
+                <div class="notif-box" style="background:#F9FAFB; border-color:var(--border); margin-bottom:1rem; font-size:0.82rem;">
+                    <strong id="up-task-name">Actividad</strong>
+                    <div id="up-task-meta" style="color:var(--text-muted); margin-top:0.2rem;"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>1. Seleccionar archivo desde tu dispositivo (opcional)</label>
+                    <input type="file" id="up-file-input" onchange="onRealFileChange(this)">
+                </div>
+
+                <div class="notif-box notif-warning" style="margin-bottom:1rem;">
+                    <strong style="font-size:0.79rem; display:block; margin-bottom:0.55rem;">2. Simulador de prueba (Nombre, Extensión y Peso en MB)</strong>
+                    <div class="form-row" style="margin-bottom:0.55rem;">
+                        <div>
+                            <label>Nombre del archivo</label>
+                            <input type="text" id="up-sim-name" value="Entrega_Practica" oninput="validateUploadState()">
+                        </div>
+                        <div>
+                            <label>Extensión</label>
+                            <select id="up-sim-ext" onchange="validateUploadState()">
+                                <option value="PDF">.pdf</option>
+                                <option value="DOCX">.docx</option>
+                                <option value="XLSX">.xlsx</option>
+                                <option value="IMG">.png</option>
+                                <option value="ZIP">.zip (no permitido)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div>
+                        <div style="display:flex; justify-content:space-between; font-size:0.78rem; margin-bottom:0.25rem;">
+                            <label style="margin:0;">Peso del archivo:</label>
+                            <strong id="up-size-label">1.80 MB / 5.00 MB</strong>
+                        </div>
+                        <input type="range" id="up-sim-mb" min="0.2" max="8.0" step="0.2" value="1.8" oninput="validateUploadState()" style="width:100%; accent-color:var(--guinda);">
+                        <div style="display:flex; justify-content:space-between; font-size:0.7rem; color:var(--text-muted);">
+                            <span>0.2 MB</span><span>Límite: 5.00 MB</span><span>8.0 MB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="up-status-box" class="notif-box notif-success" style="font-size:0.81rem; font-weight:600;"></div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline" onclick="closeUploadModal()">Cancelar</button>
+                <button type="submit" id="up-confirm-btn" class="btn btn-primary">Confirmar Entrega</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // =========================================================================
+    // BASE DE DATOS INSTITUCIONAL (DOCENTES, CURSOS, ESTUDIANTES Y CREDENCIALES)
+    // =========================================================================
+    const STORAGE_KEY = 'edutask_rc_institutional_v4';
+    const MAX_FILE_BYTES = 5 * 1024 * 1024; // 5 MB
+
+    function hoursOffset(h) {
+        return new Date(Date.now() + h * 3600 * 1000).toISOString();
+    }
+    function fmtDate(iso) {
+        if (!iso) return '—';
+        return new Date(iso).toLocaleString('es-PE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
+    }
+    function toLocalInput(iso) {
+        const d = new Date(iso);
+        d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+        return d.toISOString().slice(0, 16);
+    }
+    function fmtMB(bytes) {
+        return (bytes / (1024 * 1024)).toFixed(2) + ' MB';
+    }
+
+    function buildSeedDatabase() {
+        const docentes = [
+            { codigo: 'DOC-01', nombre: 'Daniel Calliticona Fernández', dni: '10000001', telefono: '900000001', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-01', 'CUR-21'] },
+            { codigo: 'DOC-02', nombre: 'Jhon Mamani Quiroz', dni: '10000002', telefono: '900000002', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-02', 'CUR-09', 'CUR-16', 'CUR-19', 'CUR-28', 'CUR-32', 'CUR-35'] },
+            { codigo: 'DOC-03', nombre: 'Wilson Pari Zapana', dni: '10000003', telefono: '900000003', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-03', 'CUR-10'] },
+            { codigo: 'DOC-04', nombre: 'Martin Ercilla', dni: '10000004', telefono: '900000004', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-04', 'CUR-08', 'CUR-14', 'CUR-20', 'CUR-25', 'CUR-33'] },
+            { codigo: 'DOC-05', nombre: 'Noé Arpasi Jiménez', dni: '10000005', telefono: '900000005', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-05', 'CUR-07', 'CUR-18', 'CUR-22', 'CUR-27'] },
+            { codigo: 'DOC-06', nombre: 'Freddy Quilca', dni: '10000006', telefono: '900000006', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-06', 'CUR-12', 'CUR-23', 'CUR-26', 'CUR-29', 'CUR-30', 'CUR-31'] },
+            { codigo: 'DOC-07', nombre: 'Pedro Huaman', dni: '10000007', telefono: '900000007', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-13', 'CUR-24'] },
+            { codigo: 'DOC-08', nombre: 'José Yufra Gallegos', dni: '10000008', telefono: '900000008', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-15', 'CUR-34'] },
+            { codigo: 'DOC-09', nombre: 'Margioriy Vargas', dni: '10000009', telefono: '900000009', especialidad: 'APSTI', estado: 'activo', cursos: ['CUR-11', 'CUR-17'] },
+            { codigo: 'CONT-01', nombre: 'Joyce Cristina Ramos Carazas', dni: '20000001', telefono: '910000001', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-01', 'CC-19', 'CC-27', 'CC-34'] },
+            { codigo: 'CONT-02', nombre: 'Carlos Emilio Escate Quispe', dni: '20000002', telefono: '910000002', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-02', 'CC-10', 'CC-17', 'CC-18', 'CC-30'] },
+            { codigo: 'CONT-03', nombre: 'Daniel B. Ccalliticona Fernández', dni: '20000003', telefono: '910000003', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-05', 'CC-23'] },
+            { codigo: 'CONT-04', nombre: 'Edilberto J. Serrano Caipa', dni: '20000004', telefono: '910000004', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-03', 'CC-06', 'CC-16', 'CC-25', 'CC-26', 'CC-31'] },
+            { codigo: 'CONT-05', nombre: 'Christian E. Cutipa Ramírez', dni: '20000005', telefono: '910000005', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-04', 'CC-21'] },
+            { codigo: 'CONT-06', nombre: 'Marco Aquino Mami', dni: '20000006', telefono: '910000006', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-07', 'CC-08', 'CC-24', 'CC-35'] },
+            { codigo: 'CONT-07', nombre: 'Sujeyli Hinajosa Mamani', dni: '20000007', telefono: '910000007', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-11', 'CC-28'] },
+            { codigo: 'CONT-08', nombre: 'Edwin Gonzales Ale', dni: '20000008', telefono: '910000008', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-12', 'CC-36'] },
+            { codigo: 'CONT-09', nombre: 'Mónica Lopez Chire', dni: '20000009', telefono: '910000009', especialidad: 'Contabilidad', estado: 'activo', cursos: ['CC-32'] }
+        ];
+
+        const cursos = [
+            { codigo: 'CUR-01', nombre: 'Comunicación oral', especialidad: 'APSTI', semestre: 'I', estado: 'activo' },
+            { codigo: 'CUR-02', nombre: 'Mantenimiento de equipos de cómputo', especialidad: 'APSTI', semestre: 'I', estado: 'activo' },
+            { codigo: 'CUR-03', nombre: 'Aplicaciones en Internet', especialidad: 'APSTI', semestre: 'I', estado: 'activo' },
+            { codigo: 'CUR-04', nombre: 'Reparación de equipos informáticos', especialidad: 'APSTI', semestre: 'I', estado: 'activo' },
+            { codigo: 'CUR-05', nombre: 'Fundamentos y diseño de redes de comunicación', especialidad: 'APSTI', semestre: 'I', estado: 'activo' },
+            { codigo: 'CUR-06', nombre: 'Organización y administración del soporte técnico', especialidad: 'APSTI', semestre: 'I', estado: 'activo' },
+            { codigo: 'CUR-07', nombre: 'Auditoría informática', especialidad: 'APSTI', semestre: 'II', estado: 'activo' },
+            { codigo: 'CUR-08', nombre: 'Instalación y configuración de redes de comunicación', especialidad: 'APSTI', semestre: 'II', estado: 'activo' },
+            { codigo: 'CUR-09', nombre: 'Sistemas Operativos', especialidad: 'APSTI', semestre: 'II', estado: 'activo' },
+            { codigo: 'CUR-10', nombre: 'Ofimática', especialidad: 'APSTI', semestre: 'II', estado: 'activo' },
+            { codigo: 'CUR-11', nombre: 'Interpretación y producción de textos', especialidad: 'APSTI', semestre: 'II', estado: 'activo' },
+            { codigo: 'CUR-12', nombre: 'Seguridad y optimización de redes de comunicación', especialidad: 'APSTI', semestre: 'II', estado: 'activo' },
+            { codigo: 'CUR-13', nombre: 'Fundamentos de innovación tecnológica', especialidad: 'APSTI', semestre: 'III', estado: 'activo' },
+            { codigo: 'CUR-14', nombre: 'Organización de recursos TI', especialidad: 'APSTI', semestre: 'III', estado: 'activo' },
+            { codigo: 'CUR-15', nombre: 'Solución de problemas', especialidad: 'APSTI', semestre: 'III', estado: 'activo' },
+            { codigo: 'CUR-16', nombre: 'Análisis y diseño de sistemas', especialidad: 'APSTI', semestre: 'III', estado: 'activo' },
+            { codigo: 'CUR-17', nombre: 'Algoritmos y programación de computadoras', especialidad: 'APSTI', semestre: 'III', estado: 'activo' },
+            { codigo: 'CUR-18', nombre: 'Diseño de bases de datos', especialidad: 'APSTI', semestre: 'III', estado: 'activo' },
+            { codigo: 'CUR-19', nombre: 'Programación Concurrente', especialidad: 'APSTI', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CUR-20', nombre: 'Administración de servidores de red', especialidad: 'APSTI', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CUR-21', nombre: 'Comportamiento ético', especialidad: 'APSTI', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CUR-22', nombre: 'Administración de base de datos', especialidad: 'APSTI', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CUR-23', nombre: 'Seguridad informática', especialidad: 'APSTI', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CUR-24', nombre: 'Innovación tecnológica', especialidad: 'APSTI', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CUR-25', nombre: 'Herramientas de Diseño Gráfico', especialidad: 'APSTI', semestre: 'V', estado: 'activo' },
+            { codigo: 'CUR-26', nombre: 'Servicios de Plataforma en la nube', especialidad: 'APSTI', semestre: 'V', estado: 'activo' },
+            { codigo: 'CUR-27', nombre: 'Arquitectura y diseño Web', especialidad: 'APSTI', semestre: 'V', estado: 'activo' },
+            { codigo: 'CUR-28', nombre: 'Producción Multimedia', especialidad: 'APSTI', semestre: 'V', estado: 'activo' },
+            { codigo: 'CUR-29', nombre: 'Inteligencia Artificial', especialidad: 'APSTI', semestre: 'V', estado: 'activo' },
+            { codigo: 'CUR-30', nombre: 'Inglés para la Comunicación oral', especialidad: 'APSTI', semestre: 'V', estado: 'activo' },
+            { codigo: 'CUR-31', nombre: 'Aplicaciones Web', especialidad: 'APSTI', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CUR-32', nombre: 'Aplicaciones móviles', especialidad: 'APSTI', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CUR-33', nombre: 'Gestión de Servicios TI', especialidad: 'APSTI', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CUR-34', nombre: 'Comprensión y redacción en inglés', especialidad: 'APSTI', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CUR-35', nombre: 'Integración de sistemas de información', especialidad: 'APSTI', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CC-18', nombre: 'Registro contable de Libros Principales', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo' },
+            { codigo: 'CC-19', nombre: 'Documentación comercial y contable', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo' },
+            { codigo: 'CC-20', nombre: 'Plan contable empresarial', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo' },
+            { codigo: 'CC-21', nombre: 'Comunicación Oral', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo' },
+            { codigo: 'CC-22', nombre: 'Procesos Administrativos', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo' },
+            { codigo: 'CC-23', nombre: 'Aplicaciones en Internet', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo' },
+            { codigo: 'CC-01', nombre: 'Legislación Laboral', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo' },
+            { codigo: 'CC-02', nombre: 'Legislación Tributaria', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo' },
+            { codigo: 'CC-03', nombre: 'Registros Contables de Libros Auxiliares', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo' },
+            { codigo: 'CC-04', nombre: 'Interpretación y Producción de textos', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo' },
+            { codigo: 'CC-05', nombre: 'Ofimática', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo' },
+            { codigo: 'CC-24', nombre: 'Sistemas administrativos del sector Público', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-25', nombre: 'Costos Empresariales', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-26', nombre: 'Contabilidad de Sociedades', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-27', nombre: 'Contabilidad con incidencia tributaria', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-28', nombre: 'Técnica presupuestal', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-29', nombre: 'Fundamentos de innovación tecnológica', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-30', nombre: 'Solución de Problemas', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo' },
+            { codigo: 'CC-06', nombre: 'Aplicativos Informáticos Contables', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CC-07', nombre: 'Operaciones Contables aplicada a Sectores E.', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CC-08', nombre: 'Contabilidad de Costos', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CC-09', nombre: 'Innovación Tecnológica', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CC-10', nombre: 'Contabilidad Gubernamental', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CC-11', nombre: 'Comportamiento ético', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo' },
+            { codigo: 'CC-31', nombre: 'Cálculo Financiero', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo' },
+            { codigo: 'CC-32', nombre: 'Auditoria Tributaria', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo' },
+            { codigo: 'CC-33', nombre: 'Estadística Contable', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo' },
+            { codigo: 'CC-34', nombre: 'Formulación de Estados Financieros', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo' },
+            { codigo: 'CC-35', nombre: 'Procesos de Auditoria', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo' },
+            { codigo: 'CC-36', nombre: 'Ingles para la comunicación Oral', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo' },
+            { codigo: 'CC-12', nombre: 'Comprensión y redacción en Inglés', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CC-13', nombre: 'Análisis e Interpretación de los Estados Financieros', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CC-14', nombre: 'Contabilidad de Entidades Financieras', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CC-15', nombre: 'Técnicas y Procedimientos de Auditoria', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CC-16', nombre: 'Formulación y Evaluación de Proyectos', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo' },
+            { codigo: 'CC-17', nombre: 'Finanzas Empresariales', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo' }
+        ];
+
+        const estudiantes = [
+            { codigo: 'EST-AP-01', nombre: 'Carlos Mendoza Rojas', dni: '71000001', telefono: '920000001', especialidad: 'APSTI', semestre: 'I', estado: 'activo', cursos: ['CUR-01','CUR-02','CUR-03','CUR-04','CUR-05','CUR-06'] },
+            { codigo: 'EST-AP-02', nombre: 'María Fernanda Silva', dni: '71000002', telefono: '920000002', especialidad: 'APSTI', semestre: 'I', estado: 'activo', cursos: ['CUR-01','CUR-02','CUR-03','CUR-04','CUR-05','CUR-06'] },
+            { codigo: 'EST-AP-03', nombre: 'Jorge Luis Paredes', dni: '71000003', telefono: '920000003', especialidad: 'APSTI', semestre: 'I', estado: 'activo', cursos: ['CUR-01','CUR-02','CUR-03','CUR-04','CUR-05','CUR-06'] },
+            { codigo: 'EST-AP-04', nombre: 'Ana Lucía Torres', dni: '71000004', telefono: '920000004', especialidad: 'APSTI', semestre: 'II', estado: 'activo', cursos: ['CUR-07','CUR-08','CUR-09','CUR-10','CUR-11','CUR-12'] },
+            { codigo: 'EST-AP-05', nombre: 'Pedro Pablo Castillo', dni: '71000005', telefono: '920000005', especialidad: 'APSTI', semestre: 'II', estado: 'activo', cursos: ['CUR-07','CUR-08','CUR-09','CUR-10','CUR-11','CUR-12'] },
+            { codigo: 'EST-AP-06', nombre: 'Diana Carolina Flores', dni: '71000006', telefono: '920000006', especialidad: 'APSTI', semestre: 'II', estado: 'activo', cursos: ['CUR-07','CUR-08','CUR-09','CUR-10','CUR-11','CUR-12'] },
+            { codigo: 'EST-AP-07', nombre: 'Luis Alberto Guzmán', dni: '71000007', telefono: '920000007', especialidad: 'APSTI', semestre: 'III', estado: 'activo', cursos: ['CUR-13','CUR-14','CUR-15','CUR-16','CUR-17','CUR-18'] },
+            { codigo: 'EST-AP-08', nombre: 'Rosa Elena Chávez', dni: '71000008', telefono: '920000008', especialidad: 'APSTI', semestre: 'III', estado: 'activo', cursos: ['CUR-13','CUR-14','CUR-15','CUR-16','CUR-17','CUR-18'] },
+            { codigo: 'EST-AP-09', nombre: 'Miguel Ángel Vega', dni: '71000009', telefono: '920000009', especialidad: 'APSTI', semestre: 'III', estado: 'activo', cursos: ['CUR-13','CUR-14','CUR-15','CUR-16','CUR-17','CUR-18'] },
+            { codigo: 'EST-AP-10', nombre: 'Carmen Rosa Ríos', dni: '71000010', telefono: '920000010', especialidad: 'APSTI', semestre: 'IV', estado: 'activo', cursos: ['CUR-19','CUR-20','CUR-21','CUR-22','CUR-23','CUR-24'] },
+            { codigo: 'EST-AP-11', nombre: 'José Antonio Poma', dni: '71000011', telefono: '920000011', especialidad: 'APSTI', semestre: 'IV', estado: 'activo', cursos: ['CUR-19','CUR-20','CUR-21','CUR-22','CUR-23','CUR-24'] },
+            { codigo: 'EST-AP-12', nombre: 'Silvia Beatriz Loza', dni: '71000012', telefono: '920000012', especialidad: 'APSTI', semestre: 'IV', estado: 'activo', cursos: ['CUR-19','CUR-20','CUR-21','CUR-22','CUR-23','CUR-24'] },
+            { codigo: 'EST-AP-13', nombre: 'Juan Carlos Mamani', dni: '71000013', telefono: '920000013', especialidad: 'APSTI', semestre: 'V', estado: 'activo', cursos: ['CUR-25','CUR-26','CUR-27','CUR-28','CUR-29','CUR-30'] },
+            { codigo: 'EST-AP-14', nombre: 'Patricia Elena Vargas', dni: '71000014', telefono: '920000014', especialidad: 'APSTI', semestre: 'V', estado: 'activo', cursos: ['CUR-25','CUR-26','CUR-27','CUR-28','CUR-29','CUR-30'] },
+            { codigo: 'EST-AP-15', nombre: 'Fernando Luis Quispe', dni: '71000015', telefono: '920000015', especialidad: 'APSTI', semestre: 'V', estado: 'activo', cursos: ['CUR-25','CUR-26','CUR-27','CUR-28','CUR-29','CUR-30'] },
+            { codigo: 'EST-AP-16', nombre: 'Gabriela Alejandra Cruz', dni: '71000016', telefono: '920000016', especialidad: 'APSTI', semestre: 'VI', estado: 'activo', cursos: ['CUR-31','CUR-32','CUR-33','CUR-34','CUR-35'] },
+            { codigo: 'EST-AP-17', nombre: 'Ricardo Daniel Ticona', dni: '71000017', telefono: '920000017', especialidad: 'APSTI', semestre: 'VI', estado: 'activo', cursos: ['CUR-31','CUR-32','CUR-33','CUR-34','CUR-35'] },
+            { codigo: 'EST-AP-18', nombre: 'Verónica Isabel Nina', dni: '71000018', telefono: '920000018', especialidad: 'APSTI', semestre: 'VI', estado: 'activo', cursos: ['CUR-31','CUR-32','CUR-33','CUR-34','CUR-35'] },
+            { codigo: 'EST-CT-01', nombre: 'Roberto Carlos Lima', dni: '72000001', telefono: '930000001', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo', cursos: ['CC-18','CC-19','CC-20','CC-21','CC-22','CC-23'] },
+            { codigo: 'EST-CT-02', nombre: 'Claudia Vanessa Soto', dni: '72000002', telefono: '930000002', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo', cursos: ['CC-18','CC-19','CC-20','CC-21','CC-22','CC-23'] },
+            { codigo: 'EST-CT-03', nombre: 'Eduardo Enrique Apaza', dni: '72000003', telefono: '930000003', especialidad: 'Contabilidad', semestre: 'I', estado: 'activo', cursos: ['CC-18','CC-19','CC-20','CC-21','CC-22','CC-23'] },
+            { codigo: 'EST-CT-04', nombre: 'Sandra Milagros Ccoa', dni: '72000004', telefono: '930000004', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo', cursos: ['CC-01','CC-02','CC-03','CC-04','CC-05'] },
+            { codigo: 'EST-CT-05', nombre: 'Álvaro Sebastián Choque', dni: '72000005', telefono: '930000005', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo', cursos: ['CC-01','CC-02','CC-03','CC-04','CC-05'] },
+            { codigo: 'EST-CT-06', nombre: 'Pamela Nicole Huanca', dni: '72000006', telefono: '930000006', especialidad: 'Contabilidad', semestre: 'II', estado: 'activo', cursos: ['CC-01','CC-02','CC-03','CC-04','CC-05'] },
+            { codigo: 'EST-CT-07', nombre: 'Diego Armando Condori', dni: '72000007', telefono: '930000007', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo', cursos: ['CC-24','CC-25','CC-26','CC-27','CC-28','CC-29','CC-30'] },
+            { codigo: 'EST-CT-08', nombre: 'Fiorella Antonella Ccama', dni: '72000008', telefono: '930000008', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo', cursos: ['CC-24','CC-25','CC-26','CC-27','CC-28','CC-29','CC-30'] },
+            { codigo: 'EST-CT-09', nombre: 'Óscar Raúl Valdivia', dni: '72000009', telefono: '930000009', especialidad: 'Contabilidad', semestre: 'III', estado: 'activo', cursos: ['CC-24','CC-25','CC-26','CC-27','CC-28','CC-29','CC-30'] },
+            { codigo: 'EST-CT-10', nombre: 'Melissa Tatiana Yujra', dni: '72000010', telefono: '930000010', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo', cursos: ['CC-06','CC-07','CC-08','CC-09','CC-10','CC-11'] },
+            { codigo: 'EST-CT-11', nombre: 'Christian Raúl Callisaya', dni: '72000011', telefono: '930000011', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo', cursos: ['CC-06','CC-07','CC-08','CC-09','CC-10','CC-11'] },
+            { codigo: 'EST-CT-12', nombre: 'Vanessa Stefany Larico', dni: '72000012', telefono: '930000012', especialidad: 'Contabilidad', semestre: 'IV', estado: 'activo', cursos: ['CC-06','CC-07','CC-08','CC-09','CC-10','CC-11'] },
+            { codigo: 'EST-CT-13', nombre: 'Marco Antonio Cutipa', dni: '72000013', telefono: '930000013', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo', cursos: ['CC-31','CC-32','CC-33','CC-34','CC-35','CC-36'] },
+            { codigo: 'EST-CT-14', nombre: 'Andrea del Pilar Supo', dni: '72000014', telefono: '930000014', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo', cursos: ['CC-31','CC-32','CC-33','CC-34','CC-35','CC-36'] },
+            { codigo: 'EST-CT-15', nombre: 'Guillermo Augusto Ticona', dni: '72000015', telefono: '930000015', especialidad: 'Contabilidad', semestre: 'V', estado: 'activo', cursos: ['CC-31','CC-32','CC-33','CC-34','CC-35','CC-36'] },
+            { codigo: 'EST-CT-16', nombre: 'Katherine Lizbeth Puma', dni: '72000016', telefono: '930000016', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo', cursos: ['CC-12','CC-13','CC-14','CC-15','CC-16','CC-17'] },
+            { codigo: 'EST-CT-17', nombre: 'Franklin David Incacutipa', dni: '72000017', telefono: '930000017', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo', cursos: ['CC-12','CC-13','CC-14','CC-15','CC-16','CC-17'] },
+            { codigo: 'EST-CT-18', nombre: 'Alessandra Nicole Maquera', dni: '72000018', telefono: '930000018', especialidad: 'Contabilidad', semestre: 'VI', estado: 'activo', cursos: ['CC-12','CC-13','CC-14','CC-15','CC-16','CC-17'] }
+        ];
+
+        const credenciales = { 'ADMIN-01': 'AdminRC2026' };
+        docentes.forEach(d => { credenciales[d.codigo] = 'DocRC2026'; });
+        estudiantes.forEach(s => { credenciales[s.codigo] = 'EstRC2026'; });
+
+        const actividades = [
+            { id: 'ACT-1', curso: 'CUR-01', semana: 1, titulo: 'Exposición Diagnóstica Oral', descripcion: 'Subir guion estructurado en PDF (máx. 5 MB).', formatos: ['PDF'], fecha_limite: hoursOffset(18) },
+            { id: 'ACT-2', curso: 'CUR-01', semana: 2, titulo: 'Ficha de Escucha Activa', descripcion: 'Resumen analítico de intervención en aula (PDF o DOCX).', formatos: ['PDF', 'DOCX'], fecha_limite: hoursOffset(96) },
+            { id: 'ACT-3', curso: 'CUR-02', semana: 2, titulo: 'Informe de Mantenimiento Preventivo', descripcion: 'Adjuntar reporte técnico en PDF o DOCX (máx. 5 MB).', formatos: ['PDF', 'DOCX'], fecha_limite: hoursOffset(110) },
+            { id: 'ACT-4', curso: 'CUR-03', semana: 1, titulo: 'Mapa de Servicios Web', descripcion: 'Cuadro comparativo de herramientas institucionales.', formatos: ['PDF', 'XLSX'], fecha_limite: hoursOffset(-24) },
+            { id: 'ACT-5', curso: 'CC-18', semana: 1, titulo: 'Asientos de Apertura — Libro Diario', descripcion: 'Hoja de trabajo aplicando el PCGE (máx. 5 MB).', formatos: ['PDF', 'XLSX'], fecha_limite: hoursOffset(20) }
+        ];
+
+        const entregas = [
+            {
+                id: 'ENT-1',
+                id_actividad: 'ACT-3',
+                codigo_estudiante: 'EST-AP-02',
+                nombre_archivo: 'Informe_Preventivo_Silva.pdf',
+                tamano_bytes: 1420000,
+                fecha_entrega: fmtDate(hoursOffset(-3)),
+                calificacion: 18,
+                observacion: 'Buen diagnóstico de hardware.'
+            }
+        ];
+
+        const clases = [
+            { id: 'CLS-1', curso: 'CUR-01', docente: 'DOC-01', semana: 1, tipo: 'clase_regular', titulo: 'Sesión 01: Técnicas de Expresión Oral', enlace: 'https://meet.google.com/rc-apsti-01', fecha: hoursOffset(0), estado: 'en_curso' },
+            { id: 'CLS-2', curso: 'CC-18', docente: 'CONT-02', semana: 1, tipo: 'recuperacion', titulo: 'Recuperación: Dinámica del PCGE', enlace: 'https://meet.google.com/rc-cont-18', fecha: hoursOffset(3), estado: 'programada' }
+        ];
+
+        const asistencias = estudiantes
+            .filter(s => (s.cursos || []).includes('CUR-01'))
+            .map(s => ({ id_clase: 'CLS-1', codigo_estudiante: s.codigo, estado: 'pendiente', hora_registro: null }));
+
+        const mensajes = [
+            { curso: 'CUR-01', estudiante: 'EST-AP-01', remitente: 'EST-AP-01', nombre: 'Carlos Mendoza Rojas', texto: 'Buenos días profesor Daniel, ¿ya está habilitada la asistencia de la Sesión 01?', hora: '09:10' },
+            { curso: 'CUR-01', estudiante: 'EST-AP-01', remitente: 'DOC-01', nombre: 'Daniel Calliticona Fernández', texto: 'Buen día Carlos. Sí, ya inicié la sesión; marca tu asistencia desde la carpeta del curso.', hora: '09:12' }
+        ];
+
+        return { docentes, cursos, estudiantes, credenciales, actividades, entregas, clases, asistencias, mensajes };
+    }
+
+    function loadDB() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) {
+                const seed = buildSeedDatabase();
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+                return seed;
+            }
+            return JSON.parse(raw);
+        } catch (e) {
+            const seed = buildSeedDatabase();
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(seed));
+            return seed;
+        }
+    }
+
+    let db = loadDB();
+    let currentUser = null;
+    let activeStudentCourse = null;
+    let activeTeacherCourse = null;
+    let activeTeacherWeekFilter = 'ALL';
+    let newTeacherSelectedCourses = new Set();
+    let newStudentExtraCourses = new Set();
+    let editingTeacherCode = null;
+    let editingTeacherCoursesSet = new Set();
+    let editingStudentCode = null;
+    let editingStudentCoursesSet = new Set();
+    let editingTaskId = null;
+    let uploadActivityId = null;
+    let isChatOpen = false;
+
+    function saveDB() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(db));
+    }
+
+    function resetFactoryData() {
+        db = buildSeedDatabase();
+        newTeacherSelectedCourses.clear();
+        newStudentExtraCourses.clear();
+        saveDB();
+        showToast('Base de datos restaurada a los valores base.');
+        if (currentUser) renderCurrentRoleView();
+    }
+
+    // =========================================================================
+    // AUTENTICACIÓN
+    // =========================================================================
+    function togglePassVisibility() {
+        const input = document.getElementById('login-pass');
+        const btn = document.getElementById('toggle-pass-btn');
+        const isPass = input.type === 'password';
+        input.type = isPass ? 'text' : 'password';
+        btn.textContent = isPass ? 'Ocultar' : 'Mostrar';
+    }
+
+    function handleLogin(e) {
+        e.preventDefault();
+        const code = document.getElementById('login-code').value.trim().toUpperCase();
+        const pass = document.getElementById('login-pass').value.trim();
+        const errEl = document.getElementById('login-error');
+
+        const validPass = db.credenciales[code];
+        if (!validPass || pass !== validPass) {
+            errEl.textContent = 'Código de acceso o contraseña incorrectos.';
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        let userObj = null;
+        if (code === 'ADMIN-01') {
+            userObj = { codigo: 'ADMIN-01', nombre: 'Dirección Académica RC', rol: 'admin', meta: 'Control Institucional' };
+        } else {
+            const doc = db.docentes.find(d => d.codigo.toUpperCase() === code);
+            if (doc) {
+                if (doc.estado !== 'activo') {
+                    errEl.textContent = 'Esta cuenta docente se encuentra inactiva.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                userObj = { codigo: doc.codigo, nombre: doc.nombre, rol: 'docente', meta: `${doc.codigo} • ${doc.especialidad}` };
+            }
+            const stu = db.estudiantes.find(s => s.codigo.toUpperCase() === code);
+            if (stu) {
+                if (stu.estado !== 'activo') {
+                    errEl.textContent = 'Esta cuenta de estudiante se encuentra inactiva.';
+                    errEl.classList.remove('hidden');
+                    return;
+                }
+                userObj = { codigo: stu.codigo, nombre: stu.nombre, rol: 'estudiante', meta: `${stu.codigo} • ${stu.especialidad} · Semestre ${stu.semestre}` };
+            }
+        }
+
+        if (!userObj) {
+            errEl.textContent = 'Código de acceso o contraseña incorrectos.';
+            errEl.classList.remove('hidden');
+            return;
+        }
+
+        errEl.classList.add('hidden');
+        currentUser = userObj;
+        activeStudentCourse = null;
+        activeTeacherCourse = null;
+        activeTeacherWeekFilter = 'ALL';
+        isChatOpen = false;
+
+        document.getElementById('login-view').classList.add('hidden');
+        document.getElementById('app-shell').classList.remove('hidden');
+
+        const roleTitles = { admin: 'EduTask RC — Administración', docente: 'EduTask RC — Docente', estudiante: 'EduTask RC — Estudiante' };
+        const roleLabels = { admin: 'ADMINISTRADOR', docente: 'DOCENTE', estudiante: 'ESTUDIANTE' };
+        document.getElementById('topbar-title').textContent = roleTitles[userObj.rol];
+        document.getElementById('topbar-sub').textContent = `${userObj.nombre} • ${userObj.meta}`;
+        document.getElementById('topbar-role-badge').textContent = roleLabels[userObj.rol];
+
+        renderCurrentRoleView();
+        showToast(`Bienvenido/a, ${userObj.nombre}`);
+    }
+
+    function logout() {
+        currentUser = null;
+        isChatOpen = false;
+        document.getElementById('chat-drawer').classList.add('hidden');
+        document.getElementById('chat-fab-btn').classList.add('hidden');
+        document.getElementById('app-shell').classList.add('hidden');
+        document.getElementById('login-view').classList.remove('hidden');
+        document.getElementById('login-pass').value = '';
+    }
+
+    function renderCurrentRoleView() {
+        document.getElementById('admin-view').classList.add('hidden');
+        document.getElementById('docente-view').classList.add('hidden');
+        document.getElementById('estudiante-view').classList.add('hidden');
+
+        if (currentUser.rol === 'admin') {
+            document.getElementById('chat-fab-btn').classList.add('hidden');
+            document.getElementById('chat-drawer').classList.add('hidden');
+            document.getElementById('admin-view').classList.remove('hidden');
+            renderAdminView();
+        } else if (currentUser.rol === 'docente') {
+            document.getElementById('docente-view').classList.remove('hidden');
+            renderTeacherView();
+            syncFloatingChatWidget();
+        } else {
+            document.getElementById('estudiante-view').classList.remove('hidden');
+            renderStudentView();
+            syncFloatingChatWidget();
+        }
+    }
+
+    // =========================================================================
+    // HELPERS ACADÉMICOS
+    // =========================================================================
+    function getCourseByCode(code) {
+        return db.cursos.find(c => c.codigo === code);
+    }
+    function getTeacherCourses(docente) {
+        return (docente.cursos || []).map(getCourseByCode).filter(Boolean);
+    }
+    function getCourseTeachers(courseCode) {
+        return db.docentes.filter(d => d.estado === 'activo' && (d.cursos || []).includes(courseCode));
+    }
+    function getStudentCourses(student) {
+        return (student.cursos || []).map(getCourseByCode).filter(c => c && c.estado === 'activo');
+    }
+    function getStudentsInCourse(courseCode) {
+        return db.estudiantes.filter(s => s.estado === 'activo' && (s.cursos || []).includes(courseCode));
+    }
+
+    // =========================================================================
+    // PANEL DE ADMINISTRACIÓN
+    // =========================================================================
+    function renderAdminView() {
+        document.getElementById('stat-docentes').textContent = db.docentes.length;
+        document.getElementById('stat-estudiantes').textContent = db.estudiantes.length;
+        document.getElementById('stat-cursos').textContent = db.cursos.length;
+        document.getElementById('stat-entregas').textContent = db.entregas.length;
+
+        renderNewTeacherCourseCheckboxes();
+        renderNewStudentCourseCheckboxes();
+        populateAdminPasswordUsers();
+        renderAdminTeachersTable();
+        renderAdminStudentsTable();
+    }
+
+    function renderNewTeacherCourseCheckboxes() {
+        const q = document.getElementById('new-doc-course-search').value.trim().toLowerCase();
+        const esp = document.getElementById('new-doc-course-filter').value;
+        const container = document.getElementById('new-doc-course-list');
+
+        const filtered = db.cursos.filter(c => {
+            const matchQ = c.codigo.toLowerCase().includes(q) || c.nombre.toLowerCase().includes(q) || ('semestre ' + c.semestre.toLowerCase()).includes(q);
+            const matchE = esp === 'TODOS' || c.especialidad === esp;
+            return matchQ && matchE;
+        });
+
+        container.innerHTML = filtered.map(c => `
+            <label class="course-check-item">
+                <span class="course-check-left">
+                    <input type="checkbox" ${newTeacherSelectedCourses.has(c.codigo) ? 'checked' : ''} onchange="toggleNewTeacherCourse('${c.codigo}', this.checked)">
+                    <span class="badge badge-guinda">${c.codigo}</span>
+                    <span class="course-check-title">${c.nombre}</span>
+                </span>
+                <span class="badge badge-gold" style="flex-shrink:0;">${c.especialidad} · Sem. ${c.semestre}</span>
+            </label>
+        `).join('');
+
+        document.getElementById('new-doc-selected-count').textContent = `${newTeacherSelectedCourses.size} curso(s)`;
+    }
+
+    function toggleNewTeacherCourse(code, checked) {
+        if (checked) newTeacherSelectedCourses.add(code);
+        else newTeacherSelectedCourses.delete(code);
+        document.getElementById('new-doc-selected-count').textContent = `${newTeacherSelectedCourses.size} curso(s)`;
+    }
+
+    function renderNewStudentCourseCheckboxes() {
+        const q = document.getElementById('new-stu-course-search').value.trim().toLowerCase();
+        const container = document.getElementById('new-stu-course-list');
+
+        const filtered = db.cursos.filter(c =>
+            c.codigo.toLowerCase().includes(q) || c.nombre.toLowerCase().includes(q) || c.especialidad.toLowerCase().includes(q)
+        );
+
+        container.innerHTML = filtered.map(c => `
+            <label class="course-check-item">
+                <span class="course-check-left">
+                    <input type="checkbox" ${newStudentExtraCourses.has(c.codigo) ? 'checked' : ''} onchange="toggleNewStudentExtraCourse('${c.codigo}', this.checked)">
+                    <span class="badge badge-guinda">${c.codigo}</span>
+                    <span class="course-check-title">${c.nombre}</span>
+                </span>
+                <span class="badge badge-gold" style="flex-shrink:0;">${c.especialidad} · Sem. ${c.semestre}</span>
+            </label>
+        `).join('');
+
+        document.getElementById('new-stu-extra-count').textContent = `${newStudentExtraCourses.size} adicional(es)`;
+    }
+
+    function toggleNewStudentExtraCourse(code, checked) {
+        if (checked) newStudentExtraCourses.add(code);
+        else newStudentExtraCourses.delete(code);
+        document.getElementById('new-stu-extra-count').textContent = `${newStudentExtraCourses.size} adicional(es)`;
+    }
+
+    function handleCreateTeacher(e) {
+        e.preventDefault();
+        const codigo = document.getElementById('new-doc-code').value.trim().toUpperCase();
+        const dni = document.getElementById('new-doc-dni').value.trim();
+        const nombre = document.getElementById('new-doc-name').value.trim();
+        const especialidad = document.getElementById('new-doc-esp').value;
+        const telefono = document.getElementById('new-doc-tel').value.trim();
+        const pass = document.getElementById('new-doc-pass').value.trim() || 'DocRC2026';
+
+        if (db.credenciales[codigo]) return showToast('Ya existe un usuario con ese código.', true);
+
+        const cursosAsignados = Array.from(newTeacherSelectedCourses);
+        db.docentes.unshift({ codigo, nombre, dni, telefono, especialidad, estado: 'activo', cursos: cursosAsignados });
+        db.credenciales[codigo] = pass;
+
+        newTeacherSelectedCourses.clear();
+        saveDB();
+        e.target.reset();
+        document.getElementById('new-doc-pass').value = 'DocRC2026';
+        renderAdminView();
+        showToast(`Docente ${codigo} registrado con ${cursosAsignados.length} curso(s).`);
+    }
+
+    function handleCreateStudent(e) {
+        e.preventDefault();
+        const codigo = document.getElementById('new-stu-code').value.trim().toUpperCase();
+        const dni = document.getElementById('new-stu-dni').value.trim();
+        const nombre = document.getElementById('new-stu-name').value.trim();
+        const especialidad = document.getElementById('new-stu-esp').value;
+        const semestre = document.getElementById('new-stu-sem').value;
+        const telefono = document.getElementById('new-stu-tel').value.trim();
+        const pass = document.getElementById('new-stu-pass').value.trim() || 'EstRC2026';
+
+        if (db.credenciales[codigo]) return showToast('Ya existe un usuario con ese código.', true);
+
+        const baseCodes = db.cursos
+            .filter(c => c.estado === 'activo' && c.especialidad === especialidad && c.semestre === semestre)
+            .map(c => c.codigo);
+        const totalCourses = Array.from(new Set([...baseCodes, ...Array.from(newStudentExtraCourses)]));
+
+        db.estudiantes.unshift({ codigo, nombre, dni, telefono, especialidad, semestre, estado: 'activo', cursos: totalCourses });
+        db.credenciales[codigo] = pass;
+
+        newStudentExtraCourses.clear();
+        saveDB();
+        e.target.reset();
+        document.getElementById('new-stu-pass').value = 'EstRC2026';
+        renderAdminView();
+        showToast(`Estudiante ${codigo} matriculado en ${totalCourses.length} curso(s).`);
+    }
+
+    function populateAdminPasswordUsers() {
+        const sel = document.getElementById('admin-pass-user');
+        const list = [
+            { codigo: 'ADMIN-01', nombre: 'Dirección Académica RC', rol: 'ADMIN' },
+            ...db.docentes.map(d => ({ codigo: d.codigo, nombre: d.nombre, rol: 'DOCENTE' })),
+            ...db.estudiantes.map(s => ({ codigo: s.codigo, nombre: s.nombre, rol: 'ESTUDIANTE' }))
+        ];
+        sel.innerHTML = list.map(u => `<option value="${u.codigo}">[${u.rol}] ${u.codigo} — ${u.nombre}</option>`).join('');
+    }
+
+    function handleAdminPasswordChange(e) {
+        e.preventDefault();
+        const code = document.getElementById('admin-pass-user').value;
+        const newPass = document.getElementById('admin-pass-new').value.trim();
+        if (!code || newPass.length < 4) return;
+        db.credenciales[code] = newPass;
+        saveDB();
+        document.getElementById('admin-pass-new').value = '';
+        showToast(`Contraseña actualizada para ${code}.`);
+    }
+
+    function renderAdminTeachersTable() {
+        const q = document.getElementById('admin-doc-search').value.trim().toLowerCase();
+        const esp = document.getElementById('admin-doc-filter').value;
+        const tbody = document.getElementById('admin-teachers-tbody');
+
+        const rows = db.docentes.filter(d => {
+            const cursosText = (d.cursos || []).join(' ').toLowerCase();
+            const matchQ = d.codigo.toLowerCase().includes(q) || d.nombre.toLowerCase().includes(q) || cursosText.includes(q);
+            const matchE = esp === 'TODOS' || d.especialidad === esp;
+            return matchQ && matchE;
+        });
+
+        tbody.innerHTML = rows.map(d => {
+            const badgesCursos = (d.cursos || []).length > 0
+                ? d.cursos.map(cCode => {
+                    const cObj = getCourseByCode(cCode);
+                    return `<span class="badge badge-guinda" title="${cObj ? cObj.nombre : cCode}">${cCode}</span>`;
+                }).join(' ')
+                : `<span style="color:var(--text-muted); font-size:0.78rem;">Sin cursos asignados</span>`;
+
+            return `
+                <tr>
+                    <td><strong>${d.codigo}</strong></td>
+                    <td><strong>${d.nombre}</strong><br><small style="color:var(--text-muted);">DNI: ${d.dni} • Tel: ${d.telefono || '—'}</small></td>
+                    <td>${d.especialidad}</td>
+                    <td style="max-width:320px;"><div style="display:flex; flex-wrap:wrap; gap:0.3rem;">${badgesCursos}</div></td>
+                    <td><span class="badge ${d.estado === 'activo' ? 'badge-green' : 'badge-red'}">${d.estado}</span></td>
+                    <td style="white-space:nowrap;">
+                        <button type="button" class="btn btn-gold btn-sm" onclick="openEditTeacherModal('${d.codigo}')">Modificar</button>
+                        <button type="button" class="btn btn-outline btn-sm" onclick="toggleEntityState('docente', '${d.codigo}')">Estado</button>
+                    </td>
+                </tr>
+            `;
+        }).join('');
+    }
+
+    function renderAdminStudentsTable() {
+        const q = document.getElementById('admin-stu-search').value.trim().toLowerCase();
+        const esp = document.getElementById('admin-stu-filter-esp').value;
+        const sem = document.getElementById('admin-stu-filter-sem').value;
+        const tbody = document.getElementById('admin-students-tbody');
+
+        const rows = db.estudiantes.filter(s => {
+            const matchQ = s.codigo.toLowerCase().includes(q) || s.nombre.toLowerCase().includes(q);
+            const matchE = esp === 'TODOS' || s.especialidad === esp;
+            const matchS = sem === 'TODOS' || s.semestre === sem;
+            return matchQ && matchE && matchS;
+        });
+
+        tbody.innerHTML = rows.map(s => `
+            <tr>
+                <td><strong>${s.codigo}</strong></td>
+                <td><strong>${s.nombre}</strong><br><small style="color:var(--text-muted);">DNI: ${s.dni} • Tel: ${s.telefono || '—'}</small></td>
+                <td>${s.especialidad}</td>
+                <td><span class="badge badge-gold">Semestre ${s.semestre}</span></td>
+                <td><strong>${(s.cursos || []).length}</strong> cursos</td>
+                <td><span class="badge ${s.estado === 'activo' ? 'badge-green' : 'badge-red'}">${s.estado}</span></td>
+                <td style="white-space:nowrap;">
+                    <button type="button" class="btn btn-gold btn-sm" onclick="openEditStudentModal('${s.codigo}')">Modificar</button>
+                    <button type="button" class="btn btn-outline btn-sm" onclick="toggleEntityState('estudiante', '${s.codigo}')">Estado</button>
+                </td>
+            </tr>
+        `).join('');
+    }
+
+    // MODAL EDITAR DOCENTE (DATOS, CURSOS Y CONTRASEÑA)
+    function openEditTeacherModal(docCode) {
+        const doc = db.docentes.find(d => d.codigo === docCode);
+        if (!doc) return;
+        editingTeacherCode = docCode;
+        editingTeacherCoursesSet = new Set(doc.cursos || []);
+
+        document.getElementById('modal-et-title').textContent = `Modificar Docente — ${doc.nombre}`;
+        document.getElementById('edit-doc-code').value = doc.codigo;
+        document.getElementById('edit-doc-dni').value = doc.dni;
+        document.getElementById('edit-doc-name').value = doc.nombre;
+        document.getElementById('edit-doc-esp').value = doc.especialidad;
+        document.getElementById('edit-doc-tel').value = doc.telefono || '';
+        document.getElementById('edit-doc-pass').value = db.credenciales[doc.codigo] || 'DocRC2026';
+        document.getElementById('modal-et-search').value = '';
+        document.getElementById('modal-et-filter').value = 'TODOS';
+
+        renderEditTeacherCourseList();
+        document.getElementById('modal-edit-teacher').classList.remove('hidden');
+    }
+
+    function closeEditTeacherModal() {
+        editingTeacherCode = null;
+        document.getElementById('modal-edit-teacher').classList.add('hidden');
+    }
+
+    function renderEditTeacherCourseList() {
+        const q = document.getElementById('modal-et-search').value.trim().toLowerCase();
+        const esp = document.getElementById('modal-et-filter').value;
+        const listEl = document.getElementById('modal-et-list');
+
+        const filtered = db.cursos.filter(c => {
+            const matchQ = c.codigo.toLowerCase().includes(q) || c.nombre.toLowerCase().includes(q) || ('semestre ' + c.semestre.toLowerCase()).includes(q);
+            const matchE = esp === 'TODOS' || c.especialidad === esp;
+            return matchQ && matchE;
+        });
+
+        listEl.innerHTML = filtered.map(c => `
+            <label class="course-check-item">
+                <span class="course-check-left">
+                    <input type="checkbox" ${editingTeacherCoursesSet.has(c.codigo) ? 'checked' : ''} onchange="toggleEditTeacherCourse('${c.codigo}', this.checked)">
+                    <span class="badge badge-guinda">${c.codigo}</span>
+                    <span class="course-check-title">${c.nombre}</span>
+                </span>
+                <span class="badge badge-gold" style="flex-shrink:0;">${c.especialidad} · Sem. ${c.semestre}</span>
+            </label>
+        `).join('');
+
+        document.getElementById('modal-et-counter').textContent = `${editingTeacherCoursesSet.size} curso(s)`;
+    }
+
+    function toggleEditTeacherCourse(code, checked) {
+        if (checked) editingTeacherCoursesSet.add(code);
+        else editingTeacherCoursesSet.delete(code);
+        document.getElementById('modal-et-counter').textContent = `${editingTeacherCoursesSet.size} curso(s)`;
+    }
+
+    function saveEditTeacher(e) {
+        e.preventDefault();
+        const doc = db.docentes.find(d => d.codigo === editingTeacherCode);
+        if (!doc) return;
+
+        doc.dni = document.getElementById('edit-doc-dni').value.trim();
+        doc.nombre = document.getElementById('edit-doc-name').value.trim();
+        doc.especialidad = document.getElementById('edit-doc-esp').value;
+        doc.telefono = document.getElementById('edit-doc-tel').value.trim();
+        doc.cursos = Array.from(editingTeacherCoursesSet);
+
+        const newPass = document.getElementById('edit-doc-pass').value.trim();
+        if (newPass.length >= 4) db.credenciales[doc.codigo] = newPass;
+
+        saveDB();
+        closeEditTeacherModal();
+        renderAdminView();
+        showToast(`Datos, cursos y contraseña actualizados para ${doc.nombre}.`);
+    }
+
+    // MODAL EDITAR ESTUDIANTE (DATOS, SEMESTRE, CURSOS Y CONTRASEÑA)
+    function openEditStudentModal(stuCode) {
+        const stu = db.estudiantes.find(s => s.codigo === stuCode);
+        if (!stu) return;
+        editingStudentCode = stuCode;
+        editingStudentCoursesSet = new Set(stu.cursos || []);
+
+        document.getElementById('modal-es-title').textContent = `Modificar Estudiante — ${stu.nombre}`;
+        document.getElementById('edit-stu-code').value = stu.codigo;
+        document.getElementById('edit-stu-dni').value = stu.dni;
+        document.getElementById('edit-stu-name').value = stu.nombre;
+        document.getElementById('edit-stu-esp').value = stu.especialidad;
+        document.getElementById('edit-stu-sem').value = stu.semestre;
+        document.getElementById('edit-stu-tel').value = stu.telefono || '';
+        document.getElementById('edit-stu-pass').value = db.credenciales[stu.codigo] || 'EstRC2026';
+        document.getElementById('modal-es-search').value = '';
+
+        renderEditStudentCourseList();
+        document.getElementById('modal-edit-student').classList.remove('hidden');
+    }
+
+    function closeEditStudentModal() {
+        editingStudentCode = null;
+        document.getElementById('modal-edit-student').classList.add('hidden');
+    }
+
+    function syncEditStudentBaseCourses(notify = false) {
+        const esp = document.getElementById('edit-stu-esp').value;
+        const sem = document.getElementById('edit-stu-sem').value;
+        const base = db.cursos
+            .filter(c => c.estado === 'activo' && c.especialidad === esp && c.semestre === sem)
+            .map(c => c.codigo);
+        editingStudentCoursesSet = new Set(base);
+        renderEditStudentCourseList();
+        if (notify) showToast(`Cursos sincronizados con ${esp} — Semestre ${sem}.`);
+    }
+
+    function renderEditStudentCourseList() {
+        const q = document.getElementById('modal-es-search').value.trim().toLowerCase();
+        const listEl = document.getElementById('modal-es-list');
+
+        const filtered = db.cursos.filter(c =>
+            c.codigo.toLowerCase().includes(q) || c.nombre.toLowerCase().includes(q) || c.especialidad.toLowerCase().includes(q)
+        );
+
+        listEl.innerHTML = filtered.map(c => `
+            <label class="course-check-item">
+                <span class="course-check-left">
+                    <input type="checkbox" ${editingStudentCoursesSet.has(c.codigo) ? 'checked' : ''} onchange="toggleEditStudentCourse('${c.codigo}', this.checked)">
+                    <span class="badge badge-guinda">${c.codigo}</span>
+                    <span class="course-check-title">${c.nombre}</span>
+                </span>
+                <span class="badge badge-gold" style="flex-shrink:0;">${c.especialidad} · Sem. ${c.semestre}</span>
+            </label>
+        `).join('');
+
+        document.getElementById('modal-es-counter').textContent = `${editingStudentCoursesSet.size} curso(s)`;
+    }
+
+    function toggleEditStudentCourse(code, checked) {
+        if (checked) editingStudentCoursesSet.add(code);
+        else editingStudentCoursesSet.delete(code);
+        document.getElementById('modal-es-counter').textContent = `${editingStudentCoursesSet.size} curso(s)`;
+    }
+
+    function saveEditStudent(e) {
+        e.preventDefault();
+        const stu = db.estudiantes.find(s => s.codigo === editingStudentCode);
+        if (!stu) return;
+
+        stu.dni = document.getElementById('edit-stu-dni').value.trim();
+        stu.nombre = document.getElementById('edit-stu-name').value.trim();
+        stu.especialidad = document.getElementById('edit-stu-esp').value;
+        stu.semestre = document.getElementById('edit-stu-sem').value;
+        stu.telefono = document.getElementById('edit-stu-tel').value.trim();
+        stu.cursos = Array.from(editingStudentCoursesSet);
+
+        const newPass = document.getElementById('edit-stu-pass').value.trim();
+        if (newPass.length >= 4) db.credenciales[stu.codigo] = newPass;
+
+        saveDB();
+        closeEditStudentModal();
+        renderAdminView();
+        showToast(`Datos, semestre, cursos y clave actualizados para ${stu.nombre}.`);
+    }
+
+    function toggleEntityState(tipo, code) {
+        const arr = tipo === 'docente' ? db.docentes : db.estudiantes;
+        const item = arr.find(x => x.codigo === code);
+        if (!item) return;
+        item.estado = item.estado === 'activo' ? 'inactivo' : 'activo';
+        saveDB();
+        renderAdminView();
+        showToast(`Estado de ${code} cambiado a ${item.estado}.`);
+    }
+
+    function exportCSV() {
+        const lines = [['Codigo_Estudiante', 'Estudiante', 'Especialidad', 'Semestre', 'Codigo_Curso', 'Curso', 'Semana', 'Actividad', 'Archivo', 'Peso_MB', 'Nota_0_20', 'Observacion']];
+        db.estudiantes.forEach(stu => {
+            getStudentCourses(stu).forEach(c => {
+                db.actividades.filter(a => a.curso === c.codigo).forEach(act => {
+                    const sub = db.entregas.find(en => en.id_actividad === act.id && en.codigo_estudiante === stu.codigo);
+                    lines.push([
+                        stu.codigo, `"${stu.nombre}"`, stu.especialidad, stu.semestre,
+                        c.codigo, `"${c.nombre}"`, act.semana, `"${act.titulo}"`,
+                        sub ? `"${sub.nombre_archivo}"` : 'PENDIENTE',
+                        sub ? (sub.tamano_bytes / (1024 * 1024)).toFixed(2) : '0.00',
+                        sub && sub.calificacion !== null ? sub.calificacion : '',
+                        sub && sub.observacion ? `"${sub.observacion}"` : ''
+                    ]);
+                });
+            });
+        });
+        const csv = '\uFEFF' + lines.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Consolidado_EduTask_RC.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Consolidado CSV descargado correctamente.');
+    }
+
+    // =========================================================================
+    // PANEL DE DOCENTE (VISTA SEMANAL DE TRABAJOS + GESTIÓN)
+    // =========================================================================
+    function renderTeacherView() {
+        const doc = db.docentes.find(d => d.codigo === currentUser.codigo);
+        const courses = doc ? getTeacherCourses(doc) : [];
+        const sel = document.getElementById('doc-course-selector');
+
+        if (!courses.some(c => c.codigo === activeTeacherCourse)) {
+            activeTeacherCourse = courses.length > 0 ? courses[0].codigo : null;
+        }
+
+        if (courses.length === 0) {
+            sel.innerHTML = `<option value="">Sin cursos asignados en Administración</option>`;
+            document.getElementById('doc-course-meta').textContent = 'Solicita a Administración la asignación de tus cursos.';
+            document.getElementById('doc-stat-students').textContent = '0';
+            document.getElementById('doc-stat-tasks').textContent = '0';
+            document.getElementById('doc-stat-subs').textContent = '0';
+            document.getElementById('doc-week-pills').innerHTML = '';
+            document.getElementById('doc-weekly-tasks-container').innerHTML = `<p style="color:var(--text-muted);font-size:0.84rem;">No tienes cursos asignados.</p>`;
+            document.getElementById('doc-classes-tbody').innerHTML = '';
+            document.getElementById('doc-subs-tbody').innerHTML = '';
+            return;
+        }
+
+        sel.innerHTML = courses.map(c =>
+            `<option value="${c.codigo}">${c.codigo} — ${c.nombre} (${c.especialidad} · Semestre ${c.semestre})</option>`
+        ).join('');
+        sel.value = activeTeacherCourse;
+
+        document.getElementById('doc-task-deadline').value = toLocalInput(hoursOffset(72));
+        document.getElementById('doc-class-date').value = toLocalInput(hoursOffset(2));
+
+        const course = getCourseByCode(activeTeacherCourse);
+        const students = getStudentsInCourse(activeTeacherCourse);
+        const acts = db.actividades.filter(a => a.curso === activeTeacherCourse);
+        const actIds = new Set(acts.map(a => a.id));
+        const subs = db.entregas.filter(en => actIds.has(en.id_actividad));
+
+        document.getElementById('doc-course-meta').textContent = `${course.especialidad} • Semestre ${course.semestre} • ${students.length} estudiante(s) matriculado(s)`;
+        document.getElementById('doc-stat-students').textContent = students.length;
+        document.getElementById('doc-stat-tasks').textContent = acts.length;
+        document.getElementById('doc-stat-subs').textContent = subs.length;
+
+        renderTeacherWeeklySection(acts, students);
+
+        // Tabla de clases
+        const classes = db.clases.filter(cl => cl.curso === activeTeacherCourse);
+        const clBody = document.getElementById('doc-classes-tbody');
+        clBody.innerHTML = classes.length === 0
+            ? `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No hay sesiones virtuales registradas.</td></tr>`
+            : classes.map(cl => {
+                const pres = db.asistencias.filter(a => a.id_clase === cl.id && a.estado === 'presente').length;
+                return `
+                    <tr>
+                        <td><strong>${cl.titulo}</strong><br><small style="color:var(--text-muted);">${cl.tipo} • ${fmtDate(cl.fecha)}</small></td>
+                        <td><span class="badge badge-guinda">Sem. ${cl.semana}</span></td>
+                        <td><a href="${cl.enlace}" target="_blank" style="color:var(--guinda);font-weight:600;">Abrir enlace</a></td>
+                        <td><strong>${pres} / ${students.length}</strong></td>
+                        <td>
+                            ${cl.estado !== 'en_curso'
+                                ? `<button type="button" class="btn btn-primary btn-sm" onclick="startTeacherClass('${cl.id}')">Iniciar</button>`
+                                : `<span class="badge badge-green">Activa</span>`
+                            }
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+        // Tabla de entregas filtradas por semana si hay filtro activo
+        const filteredActs = activeTeacherWeekFilter === 'ALL'
+            ? acts
+            : acts.filter(a => a.semana === Number(activeTeacherWeekFilter));
+        const filteredActIds = new Set(filteredActs.map(a => a.id));
+        const filteredSubs = subs.filter(en => filteredActIds.has(en.id_actividad));
+
+        document.getElementById('doc-subs-filter-label').textContent = activeTeacherWeekFilter === 'ALL'
+            ? 'Todas las semanas'
+            : `Filtrado: Semana ${activeTeacherWeekFilter}`;
+
+        const subsBody = document.getElementById('doc-subs-tbody');
+        subsBody.innerHTML = filteredSubs.length === 0
+            ? `<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No hay entregas recibidas para este filtro semanal.</td></tr>`
+            : filteredSubs.map(en => {
+                const act = acts.find(a => a.id === en.id_actividad);
+                const stu = db.estudiantes.find(s => s.codigo === en.codigo_estudiante);
+                return `
+                    <tr>
+                        <td><span class="badge badge-guinda">Sem. ${act ? act.semana : '-'}</span></td>
+                        <td><strong>${stu ? stu.nombre : en.codigo_estudiante}</strong><br><small style="color:var(--text-muted);">${en.codigo_estudiante}</small></td>
+                        <td>${act ? act.titulo : '-'}</td>
+                        <td><strong>${en.nombre_archivo}</strong><br><small style="color:var(--text-muted);">${fmtMB(en.tamano_bytes)}</small></td>
+                        <td>
+                            <form onsubmit="saveGrade(event, '${en.id}')" style="display:flex; gap:0.4rem; flex-wrap:wrap;">
+                                <input type="number" id="grade-val-${en.id}" step="0.5" min="0" max="20" value="${en.calificacion !== null ? en.calificacion : ''}" placeholder="0-20" style="width:76px;" required>
+                                <input type="text" id="grade-obs-${en.id}" value="${en.observacion || ''}" placeholder="Observación" style="width:165px;">
+                                <button type="submit" class="btn btn-success btn-sm">Guardar</button>
+                            </form>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+    }
+
+    function renderTeacherWeeklySection(acts, students) {
+        const pillsEl = document.getElementById('doc-week-pills');
+        const listEl = document.getElementById('doc-weekly-tasks-container');
+        const weeksWithTasks = new Set(acts.map(a => a.semana));
+
+        let pillsHtml = `
+            <button type="button" class="week-pill ${activeTeacherWeekFilter === 'ALL' ? 'active' : ''}" onclick="setTeacherWeekFilter('ALL')">
+                Todas (${acts.length})
+            </button>
+        `;
+        for (let w = 1; w <= 16; w++) {
+            const has = weeksWithTasks.has(w);
+            pillsHtml += `
+                <button type="button" class="week-pill ${String(activeTeacherWeekFilter) === String(w) ? 'active' : ''}" onclick="setTeacherWeekFilter(${w})">
+                    ${has ? '<span class="dot"></span>' : ''}Sem. ${w}
+                </button>
+            `;
+        }
+        pillsEl.innerHTML = pillsHtml;
+
+        document.getElementById('doc-week-summary-badge').textContent = activeTeacherWeekFilter === 'ALL'
+            ? `Todas las semanas (${acts.length} tareas)`
+            : `Semana ${activeTeacherWeekFilter}`;
+
+        const visibleActs = (activeTeacherWeekFilter === 'ALL'
+            ? acts
+            : acts.filter(a => a.semana === Number(activeTeacherWeekFilter))
+        ).sort((a, b) => a.semana - b.semana);
+
+        if (visibleActs.length === 0) {
+            listEl.innerHTML = `
+                <div style="padding:1.1rem; border:1px dashed var(--border); border-radius:12px; text-align:center; color:var(--text-muted); font-size:0.84rem;">
+                    No has subido trabajos en ${activeTeacherWeekFilter === 'ALL' ? 'este curso' : 'la Semana ' + activeTeacherWeekFilter}. Usa el formulario "Publicar Nueva Tarea" para agregar uno.
+                </div>
+            `;
+            return;
+        }
+
+        listEl.innerHTML = visibleActs.map(act => {
+            const deliveredCount = db.entregas.filter(en => en.id_actividad === act.id).length;
+            const expired = Date.now() > new Date(act.fecha_limite).getTime();
+
+            return `
+                <div style="border:1px solid var(--border); border-left:4px solid var(--guinda); border-radius:12px; padding:0.95rem 1.1rem; margin-bottom:0.75rem; background:#FAFAFB;">
+                    <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:0.6rem;">
+                        <div>
+                            <div style="display:flex; align-items:center; gap:0.45rem; flex-wrap:wrap;">
+                                <span class="badge badge-guinda">Semana ${act.semana}</span>
+                                <strong style="font-size:0.93rem;">${act.titulo}</strong>
+                                <span class="badge ${expired ? 'badge-red' : 'badge-green'}">${expired ? 'Plazo vencido' : 'Vigente'}</span>
+                            </div>
+                            <p style="font-size:0.82rem; color:#4B5563; margin:0.35rem 0;">${act.descripcion}</p>
+                            <div style="font-size:0.76rem; color:var(--text-muted);">
+                                Límite: <strong>${fmtDate(act.fecha_limite)}</strong> • Formatos: <strong>${act.formatos.join(', ')}</strong> • Entregas: <strong>${deliveredCount} / ${students.length}</strong>
+                            </div>
+                        </div>
+                        <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+                            <button type="button" class="btn btn-outline btn-sm" onclick="openEditTaskModal('${act.id}')">Editar</button>
+                            <button type="button" class="btn btn-danger-outline btn-sm" onclick="deleteTeacherTask('${act.id}')">Eliminar</button>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }).join('');
+    }
+
+    function setTeacherWeekFilter(val) {
+        activeTeacherWeekFilter = val;
+        if (val !== 'ALL') {
+            document.getElementById('doc-task-week').value = val;
+        }
+        renderTeacherView();
+    }
+
+    function onTeacherCourseChange() {
+        activeTeacherCourse = document.getElementById('doc-course-selector').value;
+        activeTeacherWeekFilter = 'ALL';
+        renderTeacherView();
+        syncFloatingChatWidget();
+    }
+
+    function handleTeacherAddTask(e) {
+        e.preventDefault();
+        if (!activeTeacherCourse) return;
+        const week = parseInt(document.getElementById('doc-task-week').value, 10);
+        db.actividades.push({
+            id: 'ACT-' + Date.now(),
+            curso: activeTeacherCourse,
+            semana: week,
+            titulo: document.getElementById('doc-task-title').value.trim(),
+            descripcion: document.getElementById('doc-task-desc').value.trim(),
+            formatos: document.getElementById('doc-task-formats').value.split(','),
+            fecha_limite: new Date(document.getElementById('doc-task-deadline').value).toISOString()
+        });
+        saveDB();
+        e.target.reset();
+        activeTeacherWeekFilter = week;
+        renderTeacherView();
+        showToast(`Tarea publicada en la Semana ${week}.`);
+    }
+
+    function openEditTaskModal(actId) {
+        const act = db.actividades.find(a => a.id === actId);
+        if (!act) return;
+        editingTaskId = actId;
+        document.getElementById('edit-task-week').value = act.semana;
+        document.getElementById('edit-task-formats').value = act.formatos.join(',');
+        document.getElementById('edit-task-title').value = act.titulo;
+        document.getElementById('edit-task-desc').value = act.descripcion;
+        document.getElementById('edit-task-deadline').value = toLocalInput(act.fecha_limite);
+        document.getElementById('modal-edit-task').classList.remove('hidden');
+    }
+
+    function closeEditTaskModal() {
+        editingTaskId = null;
+        document.getElementById('modal-edit-task').classList.add('hidden');
+    }
+
+    function saveEditTask(e) {
+        e.preventDefault();
+        const act = db.actividades.find(a => a.id === editingTaskId);
+        if (!act) return;
+        act.semana = parseInt(document.getElementById('edit-task-week').value, 10);
+        act.formatos = document.getElementById('edit-task-formats').value.split(',');
+        act.titulo = document.getElementById('edit-task-title').value.trim();
+        act.descripcion = document.getElementById('edit-task-desc').value.trim();
+        act.fecha_limite = new Date(document.getElementById('edit-task-deadline').value).toISOString();
+        saveDB();
+        closeEditTaskModal();
+        renderTeacherView();
+        showToast('Actividad actualizada correctamente.');
+    }
+
+    function deleteTeacherTask(actId) {
+        db.actividades = db.actividades.filter(a => a.id !== actId);
+        db.entregas = db.entregas.filter(en => en.id_actividad !== actId);
+        saveDB();
+        renderTeacherView();
+        showToast('Tarea eliminada de la semana.');
+    }
+
+    function handleTeacherAddClass(e) {
+        e.preventDefault();
+        if (!activeTeacherCourse) return;
+        const estado = document.getElementById('doc-class-state').value;
+        const newId = 'CLS-' + Date.now();
+        db.clases.unshift({
+            id: newId,
+            curso: activeTeacherCourse,
+            docente: currentUser.codigo,
+            semana: parseInt(document.getElementById('doc-class-week').value, 10),
+            tipo: document.getElementById('doc-class-type').value,
+            titulo: document.getElementById('doc-class-title').value.trim(),
+            enlace: document.getElementById('doc-class-url').value.trim(),
+            fecha: new Date(document.getElementById('doc-class-date').value).toISOString(),
+            estado
+        });
+        if (estado === 'en_curso') activateAttendanceForClass(newId, activeTeacherCourse);
+        saveDB();
+        e.target.reset();
+        renderTeacherView();
+        showToast(estado === 'en_curso' ? 'Clase iniciada y asistencia activada automáticamente.' : 'Clase programada.');
+    }
+
+    function startTeacherClass(classId) {
+        const cl = db.clases.find(c => c.id === classId);
+        if (!cl) return;
+        cl.estado = 'en_curso';
+        activateAttendanceForClass(cl.id, cl.curso);
+        saveDB();
+        renderTeacherView();
+        showToast('Sesión iniciada. Asistencia habilitada para estudiantes matriculados.');
+    }
+
+    function activateAttendanceForClass(classId, courseCode) {
+        getStudentsInCourse(courseCode).forEach(s => {
+            if (!db.asistencias.some(a => a.id_clase === classId && a.codigo_estudiante === s.codigo)) {
+                db.asistencias.push({ id_clase: classId, codigo_estudiante: s.codigo, estado: 'pendiente', hora_registro: null });
+            }
+        });
+    }
+
+    function saveGrade(e, subId) {
+        e.preventDefault();
+        const sub = db.entregas.find(en => en.id === subId);
+        if (!sub) return;
+        sub.calificacion = parseFloat(document.getElementById(`grade-val-${subId}`).value);
+        sub.observacion = document.getElementById(`grade-obs-${subId}`).value.trim();
+        saveDB();
+        renderTeacherView();
+        showToast('Calificación y observación guardadas.');
+    }
+
+    // =========================================================================
+    // PANEL DE ESTUDIANTE
+    // =========================================================================
+    function renderStudentView() {
+        const stu = db.estudiantes.find(s => s.codigo === currentUser.codigo);
+        const courses = getStudentCourses(stu);
+        const courseMap = new Map(courses.map(c => [c.codigo, c]));
+
+        const porVencer = [], vigentes = [], vencidos = [];
+        db.actividades.forEach(act => {
+            if (!courseMap.has(act.curso)) return;
+            if (db.entregas.some(en => en.id_actividad === act.id && en.codigo_estudiante === stu.codigo)) return;
+            const diffH = (new Date(act.fecha_limite).getTime() - Date.now()) / 3600000;
+            const pair = { act, course: courseMap.get(act.curso) };
+            if (diffH < 0) vencidos.push(pair);
+            else if (diffH <= 48) porVencer.push(pair);
+            else vigentes.push(pair);
+        });
+
+        document.getElementById('stu-count-porvencer').textContent = porVencer.length;
+        document.getElementById('stu-count-vigentes').textContent = vigentes.length;
+        document.getElementById('stu-count-vencidos').textContent = vencidos.length;
+
+        renderNotifItems('stu-list-porvencer', porVencer, 'Sin entregas urgentes.', true);
+        renderNotifItems('stu-list-vigentes', vigentes, 'Todo al día en plazo.', true);
+        renderNotifItems('stu-list-vencidos', vencidos, 'Sin tareas vencidas.', false);
+
+        document.getElementById('stu-folders-title').textContent = `Carpetas de Cursos — Semestre ${stu.semestre}`;
+        document.getElementById('stu-folders-sub').textContent = `Especialidad ${stu.especialidad} • Cursos asignados según matrícula semestral.`;
+        document.getElementById('stu-folders-badge').textContent = `${courses.length} cursos`;
+
+        if (!courses.some(c => c.codigo === activeStudentCourse)) {
+            activeStudentCourse = courses.length > 0 ? courses[0].codigo : null;
+        }
+
+        const grid = document.getElementById('stu-folders-grid');
+        grid.innerHTML = courses.map(c => {
+            const active = c.codigo === activeStudentCourse;
+            const teachers = getCourseTeachers(c.codigo);
+            const docNames = teachers.length > 0 ? teachers.map(t => t.nombre).join(', ') : 'Por asignar';
+            const acts = db.actividades.filter(a => a.curso === c.codigo);
+            const done = acts.filter(a => db.entregas.some(en => en.id_actividad === a.id && en.codigo_estudiante === stu.codigo)).length;
+
+            return `
+                <button type="button" class="folder-card ${active ? 'folder-active' : ''}" onclick="selectStudentCourse('${c.codigo}')">
+                    <div style="display:flex; justify-content:space-between; margin-bottom:0.45rem;">
+                        <span class="badge badge-guinda">${c.codigo}</span>
+                        <span class="badge badge-gold">Semestre ${c.semestre}</span>
+                    </div>
+                    <strong style="font-size:0.9rem; color:var(--text-main); display:block;">${c.nombre}</strong>
+                    <div style="font-size:0.77rem; color:var(--text-muted); margin-top:0.3rem;">Docente: ${docNames}</div>
+                    <div style="font-size:0.75rem; color:var(--success); font-weight:700; margin-top:0.45rem;">${done}/${acts.length} trabajos entregados</div>
+                </button>
+            `;
+        }).join('');
+
+        renderStudentCourseWorkspace();
+        syncFloatingChatWidget();
+    }
+
+    function renderNotifItems(id, list, emptyMsg, actionable) {
+        const el = document.getElementById(id);
+        el.innerHTML = list.length === 0
+            ? `<div style="font-size:0.76rem; color:var(--text-muted);">${emptyMsg}</div>`
+            : list.map(({ act, course }) => `
+                <div class="notif-item">
+                    <div style="min-width:0;">
+                        <strong style="display:block; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">${course.codigo}: ${act.titulo}</strong>
+                        <span style="color:var(--text-muted); font-size:0.7rem;">Límite: ${fmtDate(act.fecha_limite)}</span>
+                    </div>
+                    ${actionable ? `<button type="button" class="btn btn-primary btn-sm" onclick="jumpToUpload('${course.codigo}', '${act.id}')">Subir</button>` : `<span class="badge badge-red">Cerrado</span>`}
+                </div>
+            `).join('');
+    }
+
+    function selectStudentCourse(code) {
+        activeStudentCourse = code;
+        renderStudentView();
+    }
+
+    function jumpToUpload(courseCode, actId) {
+        activeStudentCourse = courseCode;
+        renderStudentView();
+        openUploadModal(actId);
+    }
+
+    function renderStudentCourseWorkspace() {
+        const stu = db.estudiantes.find(s => s.codigo === currentUser.codigo);
+        const course = getCourseByCode(activeStudentCourse);
+        if (!course) return;
+
+        const teachers = getCourseTeachers(course.codigo);
+        document.getElementById('stu-tasks-title').textContent = `Carpeta de Trabajos: ${course.nombre} (${course.codigo})`;
+        document.getElementById('stu-tasks-sub').textContent = `Semestre ${course.semestre} • Docente(s): ${teachers.length > 0 ? teachers.map(t => t.nombre).join(', ') : 'Por asignar'}`;
+
+        // Clases
+        const classes = db.clases.filter(cl => cl.curso === course.codigo);
+        const clContainer = document.getElementById('stu-classes-container');
+        clContainer.innerHTML = classes.length === 0
+            ? `<p style="font-size:0.83rem; color:var(--text-muted);">No hay clases virtuales programadas en este curso.</p>`
+            : classes.map(cl => {
+                const att = db.asistencias.find(a => a.id_clase === cl.id && a.codigo_estudiante === stu.codigo);
+                const live = cl.estado === 'en_curso';
+                const present = att && att.estado === 'presente';
+
+                return `
+                    <div style="border:1px solid var(--border); border-radius:12px; padding:0.9rem; background:#FAFAFB;">
+                        <div style="display:flex; justify-content:space-between; align-items:center; gap:0.5rem;">
+                            <strong style="font-size:0.88rem;">${cl.titulo}</strong>
+                            <span class="badge ${live ? 'badge-green' : 'badge-amber'}">${cl.estado.toUpperCase()}</span>
+                        </div>
+                        <div style="font-size:0.77rem; color:var(--text-muted); margin:0.3rem 0 0.65rem;">
+                            Semana ${cl.semana} • ${cl.tipo} • ${fmtDate(cl.fecha)}
+                        </div>
+                        <div style="display:flex; gap:0.5rem; flex-wrap:wrap; align-items:center;">
+                            <a href="${cl.enlace}" target="_blank" class="btn btn-primary btn-sm">Unirse al Enlace</a>
+                            ${live
+                                ? (present
+                                    ? `<span class="badge badge-green">Asistencia registrada (${att.hora_registro})</span>`
+                                    : `<button type="button" class="btn btn-gold btn-sm" onclick="markAttendance('${cl.id}')">Marcar Asistencia</button>`)
+                                : `<span style="font-size:0.75rem; color:var(--text-muted);">Asistencia se habilita al iniciar</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+        // Tareas
+        const acts = db.actividades.filter(a => a.curso === course.codigo).sort((a, b) => a.semana - b.semana);
+        const tkContainer = document.getElementById('stu-tasks-container');
+        tkContainer.innerHTML = acts.length === 0
+            ? `<p style="font-size:0.83rem; color:var(--text-muted);">Aún no hay tareas publicadas en este curso.</p>`
+            : acts.map(act => {
+                const sub = db.entregas.find(en => en.id_actividad === act.id && en.codigo_estudiante === stu.codigo);
+                const expired = Date.now() > new Date(act.fecha_limite).getTime();
+
+                return `
+                    <div style="border:1px solid var(--border); border-radius:12px; padding:1rem; margin-bottom:0.85rem;">
+                        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem;">
+                            <div>
+                                <span class="badge badge-guinda">Semana ${act.semana}</span>
+                                <strong style="margin-left:0.45rem; font-size:0.92rem;">${act.titulo}</strong>
+                            </div>
+                            <span style="font-size:0.78rem; color:var(--text-muted);">
+                                Límite: <strong>${fmtDate(act.fecha_limite)}</strong> • Formatos: <strong>${act.formatos.join(', ')}</strong>
+                            </span>
+                        </div>
+                        <p style="font-size:0.83rem; color:#4B5563; margin:0.45rem 0 0.75rem;">${act.descripcion}</p>
+
+                        ${sub ? `
+                            <div class="notif-box notif-success" style="padding:0.65rem 0.9rem; margin-bottom:0.75rem; display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; align-items:center;">
+                                <div style="font-size:0.8rem;">
+                                    <strong>Archivo entregado:</strong> ${sub.nombre_archivo} (${fmtMB(sub.tamano_bytes)}) — <small>${sub.fecha_entrega}</small>
+                                    ${sub.observacion ? `<div style="color:#374151; margin-top:0.2rem;"><strong>Observación:</strong> ${sub.observacion}</div>` : ''}
+                                </div>
+                                <span class="badge badge-gold">${sub.calificacion !== null ? `Nota: ${sub.calificacion} / 20` : 'Sin calificar'}</span>
+                            </div>
+                        ` : ''}
+
+                        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
+                            <small style="color:var(--text-muted);">Peso máximo permitido por archivo: 5.00 MB</small>
+                            ${!expired
+                                ? `<button type="button" class="btn btn-primary btn-sm" onclick="openUploadModal('${act.id}')">${sub ? 'Reemplazar Entrega (máx. 5 MB)' : 'Subir Entrega (máx. 5 MB)'}</button>`
+                                : `<span class="badge badge-red">Plazo vencido</span>`
+                            }
+                        </div>
+                    </div>
+                `;
+            }).join('');
+    }
+
+    function markAttendance(classId) {
+        const stuCode = currentUser.codigo;
+        let rec = db.asistencias.find(a => a.id_clase === classId && a.codigo_estudiante === stuCode);
+        if (!rec) {
+            rec = { id_clase: classId, codigo_estudiante: stuCode, estado: 'presente', hora_registro: null };
+            db.asistencias.push(rec);
+        }
+        rec.estado = 'presente';
+        rec.hora_registro = new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' });
+        saveDB();
+        renderStudentView();
+        showToast('Asistencia registrada correctamente.');
+    }
+
+    // =========================================================================
+    // WIDGET FLOTANTE DE CHAT INTERACTIVO Y OCULTABLE
+    // =========================================================================
+    function toggleChatWidget(forceState) {
+        isChatOpen = typeof forceState === 'boolean' ? forceState : !isChatOpen;
+        const drawer = document.getElementById('chat-drawer');
+        if (isChatOpen) {
+            drawer.classList.remove('hidden');
+            renderFloatingChatMessages();
+            document.getElementById('chat-drawer-input').focus();
+        } else {
+            drawer.classList.add('hidden');
+        }
+    }
+
+    function syncFloatingChatWidget() {
+        if (!currentUser || currentUser.rol === 'admin') return;
+        const fab = document.getElementById('chat-fab-btn');
+        const activeCourseCode = currentUser.rol === 'docente' ? activeTeacherCourse : activeStudentCourse;
+
+        if (!activeCourseCode) {
+            fab.classList.add('hidden');
+            document.getElementById('chat-drawer').classList.add('hidden');
+            return;
+        }
+
+        fab.classList.remove('hidden');
+        const course = getCourseByCode(activeCourseCode);
+        const recipientBar = document.getElementById('chat-drawer-recipient-bar');
+        const quickBox = document.getElementById('chat-quick-replies');
+
+        if (currentUser.rol === 'docente') {
+            const students = getStudentsInCourse(activeCourseCode);
+            recipientBar.classList.remove('hidden');
+            const sel = document.getElementById('chat-drawer-recipient');
+            const prev = sel.value;
+            sel.innerHTML = students.length === 0
+                ? `<option value="">Sin estudiantes matriculados</option>`
+                : students.map(s => `<option value="${s.codigo}">${s.codigo} — ${s.nombre}</option>`).join('');
+            if (students.some(s => s.codigo === prev)) sel.value = prev;
+
+            document.getElementById('chat-drawer-title').textContent = 'Chat 1 a 1 con Estudiante';
+            document.getElementById('chat-drawer-subtitle').textContent = `${course.codigo} — ${course.nombre}`;
+
+            quickBox.innerHTML = ['Recibido, reviso tu entrega hoy.', 'Ya inicié la clase, marca tu asistencia.', 'Revisa las indicaciones de la semana.']
+                .map(txt => `<button type="button" class="chat-chip" onclick="useQuickReply('${txt}')">${txt}</button>`).join('');
+        } else {
+            recipientBar.classList.add('hidden');
+            const teachers = getCourseTeachers(activeCourseCode);
+            const docName = teachers.length > 0 ? teachers[0].nombre : 'Docente del curso';
+            document.getElementById('chat-drawer-title').textContent = docName;
+            document.getElementById('chat-drawer-subtitle').textContent = `${course.codigo} — ${course.nombre}`;
+
+            quickBox.innerHTML = ['Buenos días profesor, tengo una consulta.', 'Ya subí mi entrega de esta semana.', '¿La clase virtual ya está activa?']
+                .map(txt => `<button type="button" class="chat-chip" onclick="useQuickReply('${txt}')">${txt}</button>`).join('');
+        }
+
+        const totalCourseMsgs = db.mensajes.filter(m => m.curso === activeCourseCode).length;
+        document.getElementById('chat-fab-count').textContent = totalCourseMsgs;
+
+        if (isChatOpen) renderFloatingChatMessages();
+    }
+
+    function useQuickReply(text) {
+        const input = document.getElementById('chat-drawer-input');
+        input.value = text;
+        input.focus();
+    }
+
+    function renderFloatingChatMessages() {
+        const box = document.getElementById('chat-drawer-messages');
+        const activeCourseCode = currentUser.rol === 'docente' ? activeTeacherCourse : activeStudentCourse;
+        const studentCode = currentUser.rol === 'docente'
+            ? document.getElementById('chat-drawer-recipient').value
+            : currentUser.codigo;
+
+        if (!activeCourseCode || !studentCode) {
+            box.innerHTML = `<p style="font-size:0.8rem;color:var(--text-muted);text-align:center;margin:auto;">Selecciona un destinatario para iniciar el chat.</p>`;
+            return;
+        }
+
+        const msgs = db.mensajes.filter(m => m.curso === activeCourseCode && m.estudiante === studentCode);
+        box.innerHTML = msgs.length === 0
+            ? `<p style="font-size:0.8rem;color:var(--text-muted);text-align:center;margin:auto;">Aún no hay mensajes en esta conversación. Escribe abajo para iniciar.</p>`
+            : msgs.map(m => {
+                const isOwn = m.remitente === currentUser.codigo;
+                return `
+                    <div class="msg-wrap ${isOwn ? 'own' : 'other'}">
+                        <span class="msg-meta">${isOwn ? 'Tú' : m.nombre} • ${m.hora}</span>
+                        <div class="msg ${isOwn ? 'msg-own' : 'msg-other'}">${m.texto}</div>
+                    </div>
+                `;
+            }).join('');
+        box.scrollTop = box.scrollHeight;
+    }
+
+    function sendFloatingChatMessage(e) {
+        e.preventDefault();
+        const input = document.getElementById('chat-drawer-input');
+        const txt = input.value.trim();
+        const activeCourseCode = currentUser.rol === 'docente' ? activeTeacherCourse : activeStudentCourse;
+        const studentCode = currentUser.rol === 'docente'
+            ? document.getElementById('chat-drawer-recipient').value
+            : currentUser.codigo;
+
+        if (!txt || !activeCourseCode || !studentCode) return;
+
+        db.mensajes.push({
+            curso: activeCourseCode,
+            estudiante: studentCode,
+            remitente: currentUser.codigo,
+            nombre: currentUser.nombre,
+            texto: txt,
+            hora: new Date().toLocaleTimeString('es-PE', { hour: '2-digit', minute: '2-digit' })
+        });
+        saveDB();
+        input.value = '';
+        syncFloatingChatWidget();
+        renderFloatingChatMessages();
+    }
+
+    // =========================================================================
+    // MODAL SUBIDA DE ARCHIVO (VALIDACIÓN ESTRICTA 5 MB)
+    // =========================================================================
+    function openUploadModal(actId) {
+        const act = db.actividades.find(a => a.id === actId);
+        if (!act) return;
+        uploadActivityId = actId;
+
+        document.getElementById('up-task-name').textContent = `Semana ${act.semana}: ${act.titulo}`;
+        document.getElementById('up-task-meta').textContent = `Formatos permitidos: ${act.formatos.join(', ')} • Peso máximo: 5.00 MB`;
+        document.getElementById('up-file-input').value = '';
+        document.getElementById('up-sim-name').value = `${currentUser.codigo}_Sem${act.semana}`;
+        document.getElementById('up-sim-ext').value = act.formatos[0] || 'PDF';
+        const slider = document.getElementById('up-sim-mb');
+        slider.value = '1.8';
+        delete slider.dataset.exactBytes;
+
+        validateUploadState();
+        document.getElementById('modal-upload').classList.remove('hidden');
+    }
+
+    function closeUploadModal() {
+        uploadActivityId = null;
+        document.getElementById('modal-upload').classList.add('hidden');
+    }
+
+    function onRealFileChange(input) {
+        if (!input.files || !input.files[0]) return;
+        const f = input.files[0];
+        const parts = f.name.split('.');
+        const ext = (parts.pop() || '').toUpperCase();
+        const base = parts.join('.') || 'Archivo';
+        const extMap = { PDF: 'PDF', DOC: 'DOCX', DOCX: 'DOCX', XLS: 'XLSX', XLSX: 'XLSX', PNG: 'IMG', JPG: 'IMG', JPEG: 'IMG' };
+
+        document.getElementById('up-sim-name').value = base;
+        document.getElementById('up-sim-ext').value = extMap[ext] || 'ZIP';
+        const slider = document.getElementById('up-sim-mb');
+        slider.value = Math.min(8.0, Math.max(0.2, +(f.size / (1024 * 1024)).toFixed(2)));
+        slider.dataset.exactBytes = f.size;
+        validateUploadState(true);
+    }
+
+    function validateUploadState(keepExact = false) {
+        const act = db.actividades.find(a => a.id === uploadActivityId);
+        if (!act) return;
+
+        const name = document.getElementById('up-sim-name').value.trim() || 'Entrega';
+        const extGroup = document.getElementById('up-sim-ext').value;
+        const slider = document.getElementById('up-sim-mb');
+        if (!keepExact) delete slider.dataset.exactBytes;
+
+        const bytes = slider.dataset.exactBytes ? parseInt(slider.dataset.exactBytes, 10) : Math.round(parseFloat(slider.value) * 1024 * 1024);
+        const sizeLabel = document.getElementById('up-size-label');
+        const box = document.getElementById('up-status-box');
+        const btn = document.getElementById('up-confirm-btn');
+
+        sizeLabel.textContent = `${fmtMB(bytes)} / 5.00 MB`;
+
+        if (bytes > MAX_FILE_BYTES) {
+            sizeLabel.style.color = 'var(--danger)';
+            box.className = 'notif-box notif-danger';
+            box.style.color = 'var(--danger)';
+            box.textContent = `Rechazado: El archivo (${fmtMB(bytes)}) supera el límite máximo permitido de 5.00 MB.`;
+            btn.disabled = true;
+            return;
+        }
+
+        if (!act.formatos.includes(extGroup)) {
+            sizeLabel.style.color = 'var(--success)';
+            box.className = 'notif-box notif-danger';
+            box.style.color = 'var(--danger)';
+            box.textContent = `Formato no válido. Esta actividad solo admite: ${act.formatos.join(', ')}.`;
+            btn.disabled = true;
+            return;
+        }
+
+        const suffix = { PDF: '.pdf', DOCX: '.docx', XLSX: '.xlsx', IMG: '.png' }[extGroup] || '.pdf';
+        sizeLabel.style.color = 'var(--success)';
+        box.className = 'notif-box notif-success';
+        box.style.color = 'var(--success)';
+        box.textContent = `Archivo listo: "${name}${suffix}" (${fmtMB(bytes)}) cumple con el límite de 5 MB.`;
+        btn.disabled = false;
+    }
+
+    function submitUpload(e) {
+        e.preventDefault();
+        const act = db.actividades.find(a => a.id === uploadActivityId);
+        if (!act) return;
+
+        const name = document.getElementById('up-sim-name').value.trim() || 'Entrega';
+        const extGroup = document.getElementById('up-sim-ext').value;
+        const slider = document.getElementById('up-sim-mb');
+        const bytes = slider.dataset.exactBytes ? parseInt(slider.dataset.exactBytes, 10) : Math.round(parseFloat(slider.value) * 1024 * 1024);
+        if (bytes > MAX_FILE_BYTES || !act.formatos.includes(extGroup)) return;
+
+        const suffix = { PDF: '.pdf', DOCX: '.docx', XLSX: '.xlsx', IMG: '.png' }[extGroup] || '.pdf';
+        const fullFileName = `${name}${suffix}`;
+        const idx = db.entregas.findIndex(en => en.id_actividad === act.id && en.codigo_estudiante === currentUser.codigo);
+
+        const rec = {
+            id: idx >= 0 ? db.entregas[idx].id : 'ENT-' + Date.now(),
+            id_actividad: act.id,
+            codigo_estudiante: currentUser.codigo,
+            nombre_archivo: fullFileName,
+            tamano_bytes: bytes,
+            fecha_entrega: fmtDate(new Date().toISOString()),
+            calificacion: idx >= 0 ? db.entregas[idx].calificacion : null,
+            observacion: idx >= 0 ? db.entregas[idx].observacion : ''
+        };
+
+        if (idx >= 0) db.entregas[idx] = rec;
+        else db.entregas.push(rec);
+
+        saveDB();
+        closeUploadModal();
+        renderStudentView();
+        showToast(`Entrega "${fullFileName}" registrada con éxito.`);
+    }
+
+    // =========================================================================
+    // TOAST
+    // =========================================================================
+    function showToast(msg, isError = false) {
+        const container = document.getElementById('toast-container');
+        const el = document.createElement('div');
+        el.className = 'toast' + (isError ? ' error' : '');
+        el.textContent = msg;
+        container.appendChild(el);
+        setTimeout(() => el.remove(), 3400);
+    }
+</script>
+</body>
+</html>
